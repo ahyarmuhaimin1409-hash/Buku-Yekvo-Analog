@@ -1,0 +1,32 @@
+ID,Fungsi,Port,Tujuan,Makro,Bukti
+C01,Bias resistif,Catu → VBN,21,Distribusi bias,Ukur VBN dan arus R
+C02,Cermin 1:1,Iref → Io,21,Distribusi bias,Sapu tegangan keluaran
+C03,Cermin berskala,Iunit → 4I,21,Distribusi bias,Bandingkan Io/Iref
+C04,Cermin cascode,Bias → arus stabil,21,Distribusi bias,Ukur x saat beban berubah
+C05,Bias dengan startup,Pulsa → q,20,Referensi presisi,Matikan pulsa setelah menyala
+C06,Common-source resistif,Gate → drain,25,PGA tegangan,Periksa bias sebelum AC
+C07,Beban aktif,Gate → Vo,27,Filter anti-alias,Bandingkan titik kerja dua drain
+C08,Degenerasi sumber,Gate → Vo,26,PGA arus,Ukur gain dan Vs
+C09,Common-gate,Arus sumber → Vs,26,PGA arus,Injeksi arus kecil ke sumber
+C10,Follower MOS,Gate → sumber,29,Driver sampel,Ukur rasio AC dan offset
+C11,Buffer loop tertutup,u → Vo,29,Driver sampel,Uji langkah dan PM
+C12,Transimpedansi,I → Vo,14,Optik luar IC,Ukur Vo/I dan node jumlah
+C13,Pasangan diferensial,Vid → ΔVo,25,PGA tegangan,Uji eksitasi lawan fase
+C14,Pasangan beban cermin,Vid → Vo,26,PGA arus,Periksa arus M3 dan M4
+C15,Pasangan degeneratif,Vid → ΔVo,25,PGA tegangan,Bandingkan gain diferensial
+C16,OTA dan CMFB,Rerata Vo → ekor,30,ADC multikanal,Ukur rata-rata dan ganggu CM
+C17,Tahap cascode,Gate → Vo,20,Referensi presisi,Uji x dan margin saturasi
+C18,Folded cascode,Cabang → lipatan,25,PGA tegangan,Periksa KCL cabang
+C19,Cascode berbantuan,x → gate atas,17,LDO analog,Lepas beban untuk menguji ro
+C20,OTA Miller,Vid → Vo,17,LDO analog,Uji lintas dan langkah
+C21,Driver kapasitif,Vo → Cs,29,Driver sampel,Pantau dua sisi Riso
+C22,PGA,Kode → β,26,PGA arus,Sapu kode dan beban
+C23,Referensi presisi,CTAT + PTAT → Vref,20,Referensi presisi,Uji suhu dan titik trim
+C24,Distribusi referensi,Buffer → pin ADC,21,Distribusi bias,Uji pulsa 1 mA selama 20 ns
+C25,LDO,VDD → rel lokal,17,LDO analog,Sapu beban dan catu
+C26,Sakelar CMOS,Vin → Cs,29,Driver sampel,Ukur residu pada 50 ns
+C27,Komparator regeneratif,ΔV → logika,31,Komparator tamper,Variasikan beda awal 1 mV
+C28,CDAC,Kode → pelat atas,30,ADC multikanal,Uji transisi MSB
+C29,Osilator cincin,Tunda → frekuensi,23,PLL opsional,Hitung jarak tepi naik
+C30,PFD,Urutan tepi → UP/DN,23,PLL opsional,Balik urutan referensi
+C31,Pompa muatan,UP → ΔV,23,PLL opsional,Integrasikan arus selama pulsa

@@ -1,0 +1,36 @@
+* dc31_cs.cir - Design Check 3.1: common-source, gm=1.5mS, RD=30k, ro=90k
+.title DC3.1 Common-source gain: no load, RL=20k (AC-coupled), RL=20k (DC-coupled)
+.include models_ch3.inc
+VDD vdd 0 3.3
+* gate bias 0.78 V + sinyal AC 1 V (analisis AC linier -> gain langsung terbaca)
+VIN in 0 DC 0.78 AC 1
+M1  out in 0 0 NMOS_DC31 W=135.42u L=1u
+RD  vdd out 30k
+* beban: RLAC lewat kapasitor kopling (hanya AC), RLDC langsung ke GND (AC + DC)
+* nilai awal 1 TOhm = praktis tidak ada beban
+CC   out nl 100u
+RLAC nl  0 1e12
+RLDC out 0 1e12
+.control
+echo "===== KASUS 1: TANPA BEBAN"
+op
+print v(out) @m1[id] @m1[gm] @m1[gds] @m1[vdsat]
+ac lin 1 1k 1k
+print real(v(out))
+
+echo "===== KASUS 2: RL = 20k DIKOPEL AC (lewat kapasitor)"
+alter RLAC 20k
+op
+print v(out) @m1[id] @m1[gm] @m1[gds]
+ac lin 1 1k 1k
+print real(v(out))
+
+echo "===== KASUS 3: RL = 20k DIKOPEL DC (langsung ke GND)"
+alter RLAC 1e12
+alter RLDC 20k
+op
+print v(out) @m1[id] @m1[gm] @m1[gds] @m1[vdsat]
+ac lin 1 1k 1k
+print real(v(out))
+.endc
+.end

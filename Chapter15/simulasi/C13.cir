@@ -1,0 +1,22 @@
+* C13
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+Vip a 0 .9 ac .5
+Vin b 0 .9 ac .5 180
+M1 l a sa 0 n w=12.5u l=1u
+M2 o b sb 0 n w=12.5u l=1u
+Ra sa t 0.01
+Rb sb t 0.01
+R1 d l 10000
+R2 d o 10000
+It t 0 100u
+.control
+set wr_singlescale
+set numdgt=10
+ac dec 30 10 100meg
+wrdata C13.dat v(o,l)
+quit
+.endc
+.end

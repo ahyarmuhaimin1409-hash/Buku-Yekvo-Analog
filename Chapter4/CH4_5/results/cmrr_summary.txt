@@ -1,0 +1,54 @@
+
+Baseline
+Ad               : -3.24398354 V/V
+Acm              : 1.94176659e-15 V/V
+CMRR             : Unresolved (ideal/numerical limit)
+Output Offset    : 0.000000 mV
+Tail Minimum     : 100.000010 uA
+Tail Maximum     : 100.000013 uA
+Tail Variation   : 0.000003 uA
+CM Leakage (pp)  : 0.00000000 mV
+
+
+Tail Degradation
+Ad               : -3.24314204 V/V
+Acm              : 3.41607085e-15 V/V
+CMRR             : Unresolved (ideal/numerical limit)
+Output Offset    : 0.000000 mV
+Tail Minimum     : 95.036900 uA
+Tail Maximum     : 109.769003 uA
+Tail Variation   : 14.732103 uA
+CM Leakage (pp)  : 0.00000000 mV
+
+
+Load Asymmetry
+Ad               : -3.56339115 V/V
+Acm              : -1.87324453e-05 V/V
+CMRR             : 105.59 dB
+Output Offset    : 98.983479 mV
+Tail Minimum     : 100.000010 uA
+Tail Maximum     : 100.000013 uA
+Tail Variation   : 0.000003 uA
+CM Leakage (pp)  : 0.02836430 mV
+
+
+Device Mismatch
+Ad               : -3.24287624 V/V
+Acm              : 3.07167854e-04 V/V
+CMRR             : 80.47 dB
+Output Offset    : -32.437811 mV
+Tail Minimum     : 100.000010 uA
+Tail Maximum     : 100.000013 uA
+Tail Variation   : 0.000003 uA
+CM Leakage (pp)  : 0.46184950 mV
+
+
+Combined Failure
+Ad               : -3.56243634 V/V
+Acm              : 9.60240567e-03 V/V
+CMRR             : 51.39 dB
+Output Offset    : 98.929928 mV
+Tail Minimum     : 95.035623 uA
+Tail Maximum     : 109.767346 uA
+Tail Variation   : 14.731723 uA
+CM Leakage (pp)  : 14.39412390 mV

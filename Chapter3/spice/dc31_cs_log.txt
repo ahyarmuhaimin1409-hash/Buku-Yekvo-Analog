@@ -1,0 +1,57 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: DC3.1 Common-source gain: no load, RL=20k (AC-coupled), RL=20k (DC-coupled)
+
+===== KASUS 1: TANPA BEBAN
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(out) = 1.499967e+00
+@m1[id] = 6.000110e-05
+@m1[gm] = 1.500027e-03
+@m1[gds] = 1.111137e-05
+@m1[vdsat] = 8.000000e-02
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+real(v(out)) = -3.37504e+01
+===== KASUS 2: RL = 20k DIKOPEL AC (lewat kapasitor)
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(out) = 1.499967e+00
+@m1[id] = 6.000110e-05
+@m1[gm] = 1.500027e-03
+@m1[gds] = 1.111137e-05
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+real(v(out)) = -1.58826e+01
+===== KASUS 3: RL = 20k DIKOPEL DC (langsung ke GND)
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(out) = 7.058691e-01
+@m1[id] = 5.117758e-05
+@m1[gm] = 1.279439e-03
+@m1[gds] = 1.111137e-05
+@m1[vdsat] = 8.000000e-02
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+real(v(out)) = -1.35470e+01
+Note: Simulation executed from .control section 

@@ -1,0 +1,21 @@
+.title 2.11 Bias backbone - supply variation
+.param RSV=5.24k
+.include models.inc
+VDD vdd 0 3.3
+.include backbone_core.inc
+.include startup.inc
+.include bank.inc
+.include loads.inc
+.nodeset v(vbn)=0.9 v(vbp)=2.4
+.control
+set wr_singlescale
+set wr_vecnames
+dc VDD 2.5 3.6 0.05
+let vdd_=v(vdd)
+let iref=i(VM1)
+let ia=i(VMA)
+let ib=i(VMB)
+let ic=i(VMC)
+wrdata supply_backbone.csv vdd_ iref ia ib ic
+.endc
+.end

@@ -1,0 +1,16 @@
+* C23
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+Vct a 0 .68
+Vp b 0 .054
+Bout o 0 v=v(a)+9.6*v(b)
+.control
+set wr_singlescale
+set numdgt=10
+op
+wrdata C23.dat v(o)
+quit
+.endc
+.end

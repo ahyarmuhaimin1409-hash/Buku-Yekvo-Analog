@@ -1,0 +1,20 @@
+ID,Blok,Rank,IP,Bukti,Pemilik,Status
+15,Pad dan ESD,P0,FOUNDRY,"Batas tegangan pad, latch-up, ESD",I/O,OPEN
+16,Isolasi domain,P1,FOUNDRY,"Urutan rel, level dan isolasi",Digital,OPEN
+17,LDO analog,P0,BUY,"PSRR, ESR, dropout dan beban",Daya,OPEN
+18,PMU selalu aktif,P1,BUY,Retensi dan urutan hidup,Daya,OPEN
+19,POR/BOR,P0,BUY,Histeresis dan waktu assert,Reset,OPEN
+20,Referensi presisi,P0,BUY,"Trim, suhu dan startup",Presisi,OPEN
+21,Distribusi bias,P0,MAKE,Penurunan IR dan mismatch,Presisi,OPEN
+22,Osilator RC,P1,MAKE,Drift dan kondisi clock valid,Clock,OPEN
+23,PLL opsional,P3,BUY,"Spur, jitter dan waktu kunci",Clock,OPEN
+24,Sensor suhu,P1,BUY,Kurva kalibrasi dan galat,Uji,OPEN
+25,PGA tegangan,P0,MAKE,"Gain, offset, ICMR",AFE,OPEN
+26,PGA arus,P0,MAKE,Linearitas arus minimum,AFE,OPEN
+27,Filter anti-alias,P0,MAKE,Penolakan alias dan fase,AFE,OPEN
+28,MUX analog,P1,MAKE,Memori kanal dan kebocoran,AFE,OPEN
+29,Driver sampel,P0,MAKE,Muatan dan residu saat aperture,ADC,OPEN
+30,ADC multikanal,P0,BUY,"ENOB, skew, INL, latensi",ADC,OPEN
+31,Komparator tamper,P1,MAKE,"Ambang, glitch dan latch",Monitor,OPEN
+32,Sumber entropi,P0,BUY,Karakterisasi dan uji kesehatan,Keamanan,OPEN
+33,MUX pengujian,P1,MAKE,Isolasi dan pemulihan mode,DFT,OPEN

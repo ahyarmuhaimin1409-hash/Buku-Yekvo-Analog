@@ -1,0 +1,36 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: DC3.2 Direct connection vs source follower buffer
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+===== TITIK KERJA FOLLOWER
+v(g2) = 2.000000e+00
+v(src) = 1.104281e+00
+@m1[id] = 3.333022e-04
+@m1[gm] = 3.405919e-03
+@m1[gds] = 6.385623e-06
+@m1[vdsat] = 1.957194e-01
+vgs = 8.957194e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+===== GAIN AC (vs = 1 V)
+direct = 2.000000e-01
+at_gate = 1.000000e+00
+at_load = 9.428659e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+===== ZOUT FOLLOWER (V/A = Ohm)
+zout = 2.930571e+02
+Note: Simulation executed from .control section 

@@ -1,0 +1,53 @@
+
+* =========================================
+* SECTION 2.9 - DC OPERATING POINT
+* =========================================
+
+.title Section 2.9 - DC Operating Point
+
+* Power Supply
+VDD vdd 0 3.3
+
+* Reference Circuit
+RREF vdd bias 120k
+
+* NMOS Current Mirror
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+
+* Output Load
+RLOAD vdd out 100k
+
+* Transistor Model
+.model NMOS_MODEL NMOS (
++ LEVEL=1
++ VTO=0.7
++ KP=100u
++ LAMBDA=0.02
+)
+
+.control
+
+* DC Operating Point
+op
+
+* Read voltage and current
+let v_bias = v(bias)
+let v_out = v(out)
+let i_ref = @rref[i]
+let i_out = @rload[i]
+
+* Display results
+print v_bias
+print v_out
+print i_ref
+print i_out
+
+* Save results
+set wr_vecnames
+set wr_singlescale
+wrdata dc_operating_29.csv v_bias v_out i_ref i_out
+
+.endc
+
+.end

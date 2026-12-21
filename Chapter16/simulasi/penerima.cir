@@ -1,0 +1,20 @@
+* penerima
+.options reltol=1e-6 vntol=1e-9
+Vdd d 0 1.8
+Vp in 0 pulse(0 1.8 100n 1n 1n 200n 1u)
+.model n nmos(level=1 kp=200u vto=.4 lambda=.02)
+.model p pmos(level=1 kp=100u vto=-.4 lambda=.02)
+M1 x in 0 0 n w=2u l=1u
+M2 x in d d p w=4u l=1u
+M3 out x 0 0 n w=2u l=1u
+M4 out x d d p w=4u l=1u
+Cx x 0 50f
+Co out 0 200f
+.control
+set wr_singlescale
+set numdgt=10
+tran .1n 500n
+wrdata penerima.dat v(in) v(x) v(out)
+quit
+.endc
+.end

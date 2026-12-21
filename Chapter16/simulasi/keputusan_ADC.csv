@@ -1,0 +1,9 @@
+Parameter,Syarat asumsi,SAR simultan,Delta sigma,Status
+Puncak masukan,"20 mV ke PGA, min 0,1% FS",Uji dua kanal paralel,Uji dua modulator,OPEN
+Derau,"≤ 0,2 µV RMS pada input, 6,32 nV/√Hz hingga 1 kHz",Verifikasi noise dan kuantisasi,Uji derau setelah desimasi,OPEN
+Pita,"50 Hz sampai harmonik 20, alias ≥60 dB",Filter eksternal,Filter analog dan digital,OPEN
+PGA,"1, 4, 16, 50 kali, Rs ≤10 Ω",Stabilitas tiap kode,Settling ke modulator,OPEN
+Skew,"≤2,76 µs di PF 0,5 dan 50 Hz",Aperture,Delay filter,OPEN
+Latensi,≤100 µs ke DSP,Uji batas transaksi,Uji grup delay,OPEN
+Referensi,"3 pC, pulih ke 0,5 mV dalam 400 ns",Pulse CDAC,Arus rerata dan puncak,OPEN
+Energi,≤20 nJ per konversi per kanal,Ukur pada 100 kS/s,Sertakan desimator,OPEN

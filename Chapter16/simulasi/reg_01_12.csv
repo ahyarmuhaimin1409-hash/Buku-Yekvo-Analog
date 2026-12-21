@@ -1,0 +1,13 @@
+ID,Pengujian,Kriteria,Bukti,Status
+01,V dan I nominal,Galat ≤1%,DSP.csv,Model
+02,Faktor daya dan tanda,Tanda benar 60° dan 120°,DSP.csv,Model
+03,Gain offset suhu,"Sensor ≤0,2%",Data sensor belum tersedia,NOT RUN
+04,Fase filter,"≤0,15% pada PF 0,5",hasil.csv dan kurva,Parsial
+05,Arus kecil,"DSP ≤0,08%",DSP.csv dan PGA.csv,"Awal gagal, model PGA pulih"
+06,Harmonik dan alias,H20 dan redaman 60 dB,"H20 ada, alias belum diuji",Parsial
+07,Droop,Nol sampel salah diterima,droop.csv,Model
+08,Gangguan clock,Jangan terima sampel salah,clock.csv,Model
+09,Tamper,Karakterisasi pulsa beragam,Perlu comparator riil,NOT RUN
+10,Pemulihan trim,Valid setelah muat dan cek ulang,Perlu register trim,NOT RUN
+11,PVT mismatch PEX,Ulangi batas sama,"variasi.csv, PEX pabrik belum ada",Parsial
+12,MUX uji,Kembali dalam batas DC,Perlu jaringan uji,NOT RUN

@@ -1,0 +1,31 @@
+* macro_fix
+.options reltol=1e-6 vntol=1e-9
+* Six-MOS sensor amplifier + reference resistor
+VDD VSUP 0 DC 1.8
+VCM VCM 0 DC 0.90
+VINP INP VCM DC 0 AC 0.5m 0 SIN(0 0.5m 1k)
+VINN INN VCM DC 0 AC 0.5m 180
+RREF VSUP VBN 100k
+MREF VBN VBN 0 0 NCH W=4u L=1u
+MTAIL VTAIL VBN 0 0 NCH W=8u L=1u
+M1 VLEFT INP VTAIL 0 NCH W=20u L=1u
+M2 VOUT INN VTAIL 0 NCH W=20u L=1u
+M3 VLEFT VLEFT VSUP VSUP PCH W=20u L=1u
+M4 VOUT VLEFT VSUP VSUP PCH W=20u L=1u
+CLOAD VOUT 0 1p
+RLEAK VOUT 0 100Meg
+.model NCH NMOS (LEVEL=1 VTO=0.45 KP=120u LAMBDA=0.04)
+.model PCH PMOS (LEVEL=1 VTO=-0.45 KP=55u LAMBDA=0.05)
+
+.control
+set wr_singlescale
+set numdgt=10
+op
+wrdata macro_fix_op.dat v(vbn) v(vtail) v(vleft) v(vout) i(vdd) @mref[id] @mtail[id] @m1[id] @m2[id] @m3[id] @m4[id] @m1[gm]
+ac dec 200 10 100meg
+wrdata macro_fix_ac.dat v(vout)
+tran 1u 5m
+wrdata macro_fix_tr.dat v(inp) v(inn) v(vout)
+quit
+.endc
+.end

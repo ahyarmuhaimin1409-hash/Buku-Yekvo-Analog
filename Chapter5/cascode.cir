@@ -1,0 +1,8 @@
+* Bab 5 - Isolated NMOS cascode branch, output clamped for headroom test
+VIN in 0 0.65
+VCAS cas 0 0.95
+VOUT out 0 DC 0.95 AC 1
+MLOW x in 0 0 NMOD W=2u L=1u
+MCAS out cas x 0 NMOD W=2u L=1u
+.model NMOD NMOS (LEVEL=1 VTO=0.45 KP=1.2m LAMBDA=0.12)
+.end

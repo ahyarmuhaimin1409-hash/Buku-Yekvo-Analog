@@ -1,0 +1,292 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: 3C Excessive degeneration
+
+===== KASUS 0
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 1.000000e-03
+@m1[id] = 1.045021e-04
+@m1[gm] = 1.039822e-03
+v(s) = 1.045021e-07
+v(out) = 1.732469e+00
+@m1[vdsat] = 2.009999e-01
+vds = 1.732469e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 1.513860e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                        0.901
+sen                                      0.901
+g                                        0.901
+out                                    1.73247
+s                                  1.04502e-07
+vsig#branch                        6.77626e-21
+vb#branch                          6.77626e-21
+vdd#branch                        -0.000104502
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 2.19537 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.72582     0           0           0          
+ 1       1000        0.302646    -180        1           0          
+ 2       2000        0.00664407  90          0.0219532   270        
+ 3       3000        4.14657e-05 -180        0.00013701  5.60244e-06
+ 4       4000        3.62243e-07 90          1.19692e-06 270        
+ 5       5000        4.07765e-09 179.999     1.34733e-08 359.999    
+ 6       6000        1.42359e-11 90.2413     4.7038e-11  270.241    
+ 7       7000        1.89124e-13 -176.8      6.249e-13   3.20301    
+ 8       8000        1.26183e-13 -55.75      4.16932e-13 124.25     
+ 9       9000        1.07902e-13 91.0975     3.56529e-13 271.097    
+
+out_pp              =  6.052115e-01 from=  2.000000e-03 to=  6.000000e-03
+===== KASUS 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 4.700000e+02
+@m1[id] = 1.043576e-04
+@m1[gm] = 1.038632e-03
+v(s) = 4.904805e-02
+v(out) = 1.734637e+00
+@m1[vdsat] = 2.009519e-01
+vds = 1.685589e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 1.025376e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                         0.95
+sen                                       0.95
+g                                         0.95
+out                                    1.73464
+s                                    0.0490481
+vsig#branch                                  0
+vb#branch                                    0
+vdd#branch                        -0.000104358
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 1.0086 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.73257     0           0           0          
+ 1       1000        0.204988    -180        1           0          
+ 2       2000        0.00206731  90          0.010085    270        
+ 3       3000        2.87657e-05 -180        0.000140328 5.57721e-06
+ 4       4000        3.97949e-07 -90         1.94133e-06 90         
+ 5       5000        6.09259e-09 0.00022103  2.97217e-08 180        
+ 6       6000        9.8105e-11  90.035      4.78589e-10 270.035    
+ 7       7000        1.6887e-12  175.554     8.23803e-12 355.554    
+ 8       8000        1.23878e-13 -97.55      6.04317e-13 82.4503    
+ 9       9000        1.73065e-14 30.2628     8.4427e-14  210.263    
+
+out_pp              =  4.099196e-01 from=  2.000000e-03 to=  6.000000e-03
+===== KASUS 2
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 1.000000e+03
+@m1[id] = 1.041485e-04
+@m1[gm] = 1.037069e-03
+v(s) = 1.041485e-01
+v(out) = 1.737773e+00
+@m1[vdsat] = 2.008515e-01
+vds = 1.633624e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 7.517383e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                        1.005
+sen                                      1.005
+g                                        1.005
+out                                    1.73777
+s                                     0.104148
+vsig#branch                                  0
+vb#branch                                    0
+vdd#branch                        -0.000104148
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 0.542662 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.73696     0           0           0          
+ 1       1000        0.150312    -180        1           0          
+ 2       2000        0.000815605 90          0.00542607  270        
+ 3       3000        1.1602e-05  -180        7.71861e-05 5.18871e-06
+ 4       4000        1.8349e-07  -90         1.22072e-06 90         
+ 5       5000        3.23994e-09 0.00119363  2.15548e-08 180.001    
+ 6       6000        6.09835e-11 90.0247     4.05712e-10 270.025    
+ 7       7000        1.22922e-12 -175.32     8.17779e-12 4.68031    
+ 8       8000        1.17201e-13 37.0347     7.79719e-13 217.035    
+ 9       9000        1.05471e-13 158.647     7.01677e-13 338.647    
+
+out_pp              =  3.006021e-01 from=  2.000000e-03 to=  6.000000e-03
+===== KASUS 3
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 2.200000e+03
+@m1[id] = 1.043918e-04
+@m1[gm] = 1.036981e-03
+v(s) = 2.296620e-01
+v(out) = 1.734123e+00
+@m1[vdsat] = 2.013380e-01
+vds = 1.504461e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 4.690495e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                        1.131
+sen                                      1.131
+g                                        1.131
+out                                    1.73412
+s                                     0.229662
+vsig#branch                                  0
+vb#branch                                    0
+vdd#branch                        -0.000104392
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 0.209404 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.73393     0           0           0          
+ 1       1000        0.0938028   -180        1           0          
+ 2       2000        0.000196413 90          0.0020939   270        
+ 3       3000        2.25504e-06 -180        2.40402e-05 4.83511e-06
+ 4       4000        2.99906e-08 -90         3.19719e-07 89.9999    
+ 5       5000        4.45828e-10 -0.003902   4.75282e-09 179.996    
+ 6       6000        7.03682e-12 89.7828     7.50172e-11 269.783    
+ 7       7000        1.69146e-13 164.118     1.80321e-12 344.118    
+ 8       8000        2.60021e-14 -47.026     2.77199e-13 132.974    
+ 9       9000        6.79727e-14 -83.444     7.24635e-13 96.5562    
+
+out_pp              =  1.876015e-01 from=  2.000000e-03 to=  6.000000e-03
+===== KASUS 4
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 1.000000e+04
+@m1[id] = 1.043132e-04
+@m1[gm] = 1.028383e-03
+v(s) = 1.043132e+00
+v(out) = 1.735302e+00
+@m1[vdsat] = 2.028683e-01
+vds = 6.921706e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 1.360862e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                        1.946
+sen                                      1.946
+g                                        1.946
+out                                     1.7353
+s                                      1.04313
+vsig#branch                                  0
+vb#branch                                    0
+vdd#branch                        -0.000104313
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 0.0170575 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.7353      0           0           0          
+ 1       1000        0.0272171   -180        1           0          
+ 2       2000        4.6425e-06  90          0.000170573 270        
+ 3       3000        2.01497e-08 -180        7.40332e-07 0.000129603
+ 4       4000        1.00836e-10 -90.014     3.70488e-09 89.9862    
+ 5       5000        5.73117e-13 -2.9455     2.10572e-11 177.055    
+ 6       6000        1.7385e-14  -2.2472     6.38755e-13 177.753    
+ 7       7000        1.50147e-13 -53.435     5.51664e-12 126.565    
+ 8       8000        4.87137e-14 -57.891     1.78982e-12 122.109    
+ 9       9000        3.91467e-14 -120.61     1.43831e-12 59.3875    
+
+out_pp              =  5.443424e-02 from=  2.000000e-03 to=  6.000000e-03
+Note: Simulation executed from .control section 

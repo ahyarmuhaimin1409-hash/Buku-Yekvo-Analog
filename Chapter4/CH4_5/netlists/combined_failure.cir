@@ -1,0 +1,76 @@
+* Chapter 4.5 - Combined Failure
+
+* Supply voltage
+VDD vdd 0 DC 5
+
+* Input voltage
+VCM cm 0 DC 2
+VDIFF vd 0 DC 0
+
+* Differential input generation
+EPLUS inp cm vd 0 0.5
+EMINUS inn cm vd 0 -0.5
+
+* Asymmetric drain resistors
+RD1 vdd outp 10k
+RD2 vdd outn 12k
+
+* Current measurement
+VS1 outp d1 DC 0
+VS2 outn d2 DC 0
+
+* Matched NMOS differential pair
+M1 d1 inp tail 0 NM W=10u L=1u
+M2 d2 inn tail 0 NM W=10u L=1u
+
+* Nonideal tail current source
+ITAIL tail 0 DC 91u
+RTAIL tail 0 100k
+
+* MOSFET model
+.model NM NMOS (LEVEL=1 VTO=0.8 KP=100u LAMBDA=0.02)
+
+.control
+
+set wr_vecnames
+set wr_singlescale
+
+* Operating point
+op
+print v(inp) v(inn)
+print v(outp) v(outn) v(tail)
+print @m1[id] @m2[id]
+print @m1[vgs] @m2[vgs]
+print @m1[vds] @m2[vds]
+
+let vod_offset = v(outp)-v(outn)
+print vod_offset
+
+* Differential sweep
+dc VDIFF -20m 20m 0.1m
+
+let vod = v(outp)-v(outn)
+
+wrdata results/data/combined_failure_diff.csv v(inp) v(inn) v(outp) v(outn) vod
+
+* Reset differential input
+alter VDIFF 0
+
+* Common-mode sweep
+dc VCM 1.5 3.0 0.005
+
+let vod = v(outp)-v(outn)
+let id1 = i(VS1)
+let id2 = i(VS2)
+let itotal = id1+id2
+let idiff = id1-id2
+
+wrdata results/data/combined_failure_cm.csv v(inp) v(inn) v(outp) v(outn) vod id1 id2 itotal idiff v(tail)
+
+print minimum(itotal) maximum(itotal)
+print minimum(idiff) maximum(idiff)
+print minimum(vod) maximum(vod)
+
+quit
+.endc
+.end

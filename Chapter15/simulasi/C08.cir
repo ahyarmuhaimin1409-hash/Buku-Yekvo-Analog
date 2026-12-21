@@ -1,0 +1,18 @@
+* C08
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+Vin g 0 0.7 ac 1
+M1 o g s 0 n w=25u l=1u
+Rs s 0 500
+Co o 0 1p
+Rd d o 9k
+.control
+set wr_singlescale
+set numdgt=10
+ac dec 30 10 100meg
+wrdata C08.dat v(o)
+quit
+.endc
+.end

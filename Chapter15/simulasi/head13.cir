@@ -1,0 +1,32 @@
+* head13
+.options reltol=1e-6 vntol=1e-9
+* AFE N
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.35 kp=200u lambda=.05)
+.model p pmos(level=1 vto=-.35 kp=100u lambda=.05)
+Vdd d 0 1.4
+M1 m fb s 0 n w=9u l=1u
+M2 x u s 0 n w=9u l=1u
+.model pl pmos(level=1 vto=-.30 kp=100u lambda=.05)
+M3 m m d d pl w=18u l=1u
+M4 x m d d pl w=17.7275u l=1u
+M5 s bn 0 0 n w=18u l=1u
+.model n6 nmos(level=1 vto=.65 kp=200u lambda=.05)
+M6 o x 0 0 n6 w=90u l=1u
+M7 o bp d d p w=720u l=1u
+Vbn bn 0 .5
+Vbp bp 0 0.9749999999999999
+Cm m 0 .1p
+Cx x 0 .2p
+Cc x o 3p
+Cl o 0 5p
+Vin u 0 0.95
+Ef fb 0 o 0 1
+.control
+set wr_singlescale
+set numdgt=10
+op
+wrdata head13.dat v(o) v(s) v(x) @m7[id] @m7[vds] @m7[vdsat] @m5[id] @m5[vdsat] v(m)
+quit
+.endc
+.end

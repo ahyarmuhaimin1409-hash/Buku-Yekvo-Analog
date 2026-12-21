@@ -1,0 +1,105 @@
+* Chapter 4.6 - Input Common Mode Range
+
+* Supply voltage
+VDD vdd 0 DC 5
+
+* Input voltage
+VCM cm 0 DC 2
+VDIFF vd 0 DC 1m
+
+* Differential input generation
+EPLUS inp cm vd 0 0.5
+EMINUS inn cm vd 0 -0.5
+
+* Drain resistors
+RD1 vdd outp 10k
+RD2 vdd outn 10k
+
+* Current measurement
+VS1 outp d1 DC 0
+VS2 outn d2 DC 0
+
+* NMOS differential pair
+M1 d1 inp tail 0 NM W=10u L=1u
+M2 d2 inn tail 0 NM W=10u L=1u
+
+* NMOS tail current source
+VBIAS bias 0 DC 1.1134
+M3 tail bias 0 0 NM W=20u L=1u
+
+* MOSFET model
+.model NM NMOS (LEVEL=1 VTO=0.8 KP=100u LAMBDA=0.02)
+
+.control
+
+set wr_vecnames
+set wr_singlescale
+
+* Operating point at VCM = 2 V
+op
+
+print v(inp) v(inn)
+print v(outp) v(outn)
+print v(tail) v(bias)
+
+print @m1[id] @m2[id] @m3[id]
+print @m1[vgs] @m2[vgs] @m3[vgs]
+print @m1[vds] @m2[vds] @m3[vds]
+
+let itotal = i(VS1)+i(VS2)
+let vod = v(outp)-v(outn)
+
+print itotal vod
+
+* Saturation margins at operating point
+let margin1 = v(d1)-v(inp)+0.8
+let margin2 = v(d2)-v(inn)+0.8
+let margin3 = v(tail)-v(bias)+0.8
+
+print margin1 margin2 margin3
+
+* Extended diagnostic common-mode sweep
+dc VCM 0 6 0.001
+
+* Branch currents
+let id1 = i(VS1)
+let id2 = i(VS2)
+let itotal = id1+id2
+
+* Differential output
+let vod = v(outp)-v(outn)
+
+* Gate-source voltages
+let vgs1 = v(inp)-v(tail)
+let vgs2 = v(inn)-v(tail)
+let vgs3 = v(bias)
+
+* Drain-source voltages
+let vds1 = v(d1)-v(tail)
+let vds2 = v(d2)-v(tail)
+let vds3 = v(tail)
+
+* Saturation margins
+let margin1 = vds1-vgs1+0.8
+let margin2 = vds2-vgs2+0.8
+let margin3 = vds3-vgs3+0.8
+
+* Overdrive voltages
+let vov1 = vgs1-0.8
+let vov2 = vgs2-0.8
+let vov3 = vgs3-0.8
+
+* Tail-current error in percent
+let tail_error = (itotal-100u)/100u*100
+
+* Export simulation data
+wrdata results/data/icmr_sweep.csv v(inp) v(inn) v(outp) v(outn) vod v(tail) id1 id2 itotal vgs1 vgs2 vgs3 vds1 vds2 vds3 margin1 margin2 margin3 vov1 vov2 vov3 tail_error
+
+print minimum(itotal) maximum(itotal)
+print minimum(margin1) maximum(margin1)
+print minimum(margin2) maximum(margin2)
+print minimum(margin3) maximum(margin3)
+
+quit
+.endc
+.end

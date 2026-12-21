@@ -1,0 +1,26 @@
+
+Lightly Loaded
+Differential Gain : -3.243952 V/V
+Gain Magnitude    : 3.243952 V/V
+Gain Loss         : 0.00 %
+Output Offset     : 0.000000 mV
+Vout+             : 4.500005 V
+Vout-             : 4.500005 V
+
+
+Symmetric Load
+Differential Gain : -1.633340 V/V
+Gain Magnitude    : 1.633340 V/V
+Gain Loss         : 49.65 %
+Output Offset     : 0.000000 mV
+Vout+             : 4.750000 V
+Vout-             : 4.750000 V
+
+
+Asymmetric Load
+Differential Gain : -1.903353 V/V
+Gain Magnitude    : 1.903353 V/V
+Gain Loss         : 41.33 %
+Output Offset     : 82.884112 mV
+Vout+             : 4.749807 V
+Vout-             : 4.666923 V

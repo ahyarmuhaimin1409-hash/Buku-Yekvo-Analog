@@ -1,0 +1,48 @@
+AFE diferensial 2 tahap, buffer terisolasi dan uji langkah terpisah
+.option scale=1u reltol=1e-6
+.include sky/nom.inc
+.include sky/tt.spice
+.temp 27
+Vdd dd 0 1.8
+Vcm cm 0 .9
+Vd d 0 dc 0 ac 1
+Ep p cm d 0 .5
+En n cm d 0 -.5
+Rsp p gp 1k
+Rsn n gn 1k
+Rbp gp cm 2000000.0
+Rbn gn cm 2000000.0
+I1 dd ref1 90u
+Xref1 ref1 ref1 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xt1 t1 ref1 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xm1a an gp sa1 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Xm1b ap gn sb1 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Ra1 sa1 t1 3100
+Rb1 sb1 t1 3100
+Rp1 dd ap 21200
+Rn1 dd an 21200
+I2 dd ref2 90u
+Xref2 ref2 ref2 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xt2 t2 ref2 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xm2a on ap sa2 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Xm2b op an sb2 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Ra2 sa2 t2 2250
+Rb2 sb2 t2 2250
+Rp2 dd op 21200
+Rn2 dd on 21200
+Vstep drv 0 pulse(0 1.2 10n 1p 1p 1u 2u)
+Ro drv a 500
+Ron a sh 1k
+Cs sh 0 5p
+.control
+set wr_singlescale
+set numdgt=10
+dc Vd -20m 20m 1m
+wrdata C_fix_dc.dat v(gp,gn) v(ap) v(an) v(op) v(on) v(t1) v(t2)
+ac lin 1 50 50
+wrdata C_fix_ac.dat mag(v(ap,an)) mag(v(op,on))
+tran .1n 120n
+wrdata C_fix_tran.dat v(sh)
+quit
+.endc
+.end

@@ -1,0 +1,13 @@
+* VI1
+.options reltol=1e-6 vntol=1e-9
+Vv v 0 sin(0 1 50)
+Vi i 0 sin(0 1 50 0 0 -60.018)
+Bp p 0 v=v(v)*v(i)
+.control
+set wr_singlescale
+set numdgt=10
+tran 2u 20m
+wrdata VI1.dat v(v) v(i) v(p)
+quit
+.endc
+.end

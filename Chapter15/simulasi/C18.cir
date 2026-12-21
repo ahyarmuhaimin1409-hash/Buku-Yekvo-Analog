@@ -1,0 +1,25 @@
+* C18
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+It t 0 100u
+V1 a 0 .9
+V2 b 0 .9
+M1 l a t 0 n w=12.5u l=1u
+M2 r b t 0 n w=12.5u l=1u
+Il d l 80u
+Ir d r 80u
+Vb bias 0 .65
+M3 o bias l d p w=15u l=1u
+M4 oo bias r d p w=15u l=1u
+R1 o 0 30k
+R2 oo 0 30k
+.control
+set wr_singlescale
+set numdgt=10
+op
+wrdata C18.dat @m3[id]
+quit
+.endc
+.end

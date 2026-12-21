@@ -1,0 +1,19 @@
+.title 2.9 Supply variation - CORRECTED current measurement
+VDD vdd 0 3.3
+* ammeter in reference branch so IREF is recorded at every sweep point
+VMREF vdd nref 0
+RREF nref bias 120k
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+VOUT out 0 1.5
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.control
+set wr_singlescale
+set wr_vecnames
+dc VDD 2.5 3.6 0.05
+let vdd_data=v(vdd)
+let iref_data=i(VMREF)
+let iout_data=-i(VOUT)
+wrdata supply_fix_29.csv vdd_data iref_data iout_data
+.endc
+.end

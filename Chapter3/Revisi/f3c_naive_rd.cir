@@ -1,0 +1,23 @@
+* f3c_naive_rd.cir - Kegagalan 3C: perbaikan NAIF "RS tetap 2.2k, naikkan RD supaya gain kembali 10"
+.title 3C Naive repair - raise RD to 31.6k
+.include models_ch3.inc
+VDD  vdd 0 3.3
+VB   b 0 1.131
+VSIG sen b DC 0 AC 1 SIN(0 20m 1k)
+RSEN sen g 20k
+M1   out g s 0 NMOS_STD W=50u L=1u
+RS   s 0 2.2k
+RD   vdd out 31.6k
+.control
+op
+echo "===== OP"
+print @m1[id] v(s) v(out) @m1[vdsat]
+let vds=v(out)-v(s)
+print vds
+ac lin 1 1k 1k
+print mag(v(out))
+tran 1u 6m
+meas tran out_pp PP v(out) from=2m to=6m
+fourier 1k v(out)
+.endc
+.end

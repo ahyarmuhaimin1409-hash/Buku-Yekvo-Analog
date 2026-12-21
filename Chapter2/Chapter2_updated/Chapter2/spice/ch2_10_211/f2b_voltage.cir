@@ -1,0 +1,24 @@
+.title 2.10B Break the bias port - load on branch-A bias node (voltage-mode distribution)
+.param RSV=5.24k
+.include models.inc
+VDD vdd 0 3.3
+.include backbone_core.inc
+.include startup.inc
+.include bank_remoteA_voltage.inc
+.include loads.inc
+* extra DC load drawn from A's local bias node (leaky / resistive consumer input)
+IL vloc 0 0
+.nodeset v(vbn)=0.9 v(vbp)=2.4
+.control
+set wr_singlescale
+set wr_vecnames
+dc IL 0 1u 5n
+let il=v(il-sweep)
+let vref=v(vbn)
+let vlocal=v(vloc)
+let ia=i(VMA)
+let ib=i(VMB)
+let iref=i(VM1)
+wrdata f2b_voltage.csv vref vlocal ia ib iref
+.endc
+.end

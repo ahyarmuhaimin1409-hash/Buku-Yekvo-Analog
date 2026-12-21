@@ -1,0 +1,27 @@
+* PRE
+.options reltol=1e-6 vntol=1e-9
+Vcore core g pulse(.79 .8 1u .1n .1n 10u 20u) ac 1
+Rcore core raw 100k
+Rx raw x 0.0001
+Cx x g 100.0001f
+Ea a g x g 1
+Eb b g x g 1
+Ra a va 0.0001
+Rb b vb 0.0001
+Ca va g 0.0001f
+Cb vb g 0.0001f
+Rla va g 8k
+Rlb vb g 8k
+Rg g 0 0.0001
+Cg g 0 0.0001f
+Isw 0 g pulse(0 2m 3u 5n 5n 100n 500n)
+.control
+set wr_singlescale
+set numdgt=10
+ac dec 100 1k 10G
+wrdata PRE_ac.dat v(x,g) v(va)
+tran 1n 4u
+wrdata PRE.dat v(x,g) v(va) v(vb) v(g)
+quit
+.endc
+.end

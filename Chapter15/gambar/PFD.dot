@@ -1,0 +1,1 @@
+digraph G {rankdir=LR;graph[bgcolor="white",nodesep=.25,ranksep=.36];node [shape=box,style="rounded,filled",color="#197772",fillcolor="#e4f6f4",fontname="DejaVu Sans",fontsize=11];edge [color="#20445a",fontname="DejaVu Sans",fontsize=9];"Referensi awal"->"UP"->"Reset";"Umpan balik awal"->"DOWN"->"Reset";}

@@ -1,0 +1,39 @@
+
+* Chapter 0.8 - Circuit Level Simulation
+
+* Voltage source
+V1 in 0 PULSE(0.2 1.2 0 1n 1n 10u 20u)
+
+* RC circuit
+RS in out 1k
+CTOTAL out 0 300p
+
+* Transient analysis
+.tran 1n 3u 0 1n
+
+.control
+
+run
+
+* Measure voltage at 1 us
+meas tran Vsample FIND v(out) AT=1u
+
+* Calculate settling error
+let error_pct = abs(1.2 - Vsample)/(1.2 - 0.2)*100
+
+print Vsample
+print error_pct
+
+* Acceptance test
+if error_pct <= 0.1
+    echo RESULT: PASS
+else
+    echo RESULT: FAIL
+end
+
+* Display graph
+plot v(in) v(out)
+
+.endc
+
+.end

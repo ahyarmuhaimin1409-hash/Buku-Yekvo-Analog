@@ -1,0 +1,30 @@
+.title 2.11 Bias backbone v2 (after repairs) - DC operating point
+.param RSV=5.24k
+.include models.inc
+VDD vdd 0 3.3
+.include backbone_core.inc
+.include startup.inc
+.include bank_remoteA_current.inc
+.include loads.inc
+.nodeset v(vbn)=0.9 v(vbp)=2.4
+.control
+op
+let iref=i(VM1)
+let ia=i(VMA)
+let ib=i(VMB)
+let ic=i(VMC)
+let ist=@msp[id]
+let iloc=@mloc[id]
+let itot=-i(VDD)
+let ptot=3.3*itot
+let ra=ia/iref
+let rb=ib/iref
+let rc=ic/iref
+print v(vbn) v(vbp) v(x) v(ns)
+print v(oa) v(ob) v(oc)
+print iref ia ib ic
+print ra rb rc
+print iloc ist @msu[id] itot ptot
+print @m1[vdsat] @mc[vdsat]
+.endc
+.end

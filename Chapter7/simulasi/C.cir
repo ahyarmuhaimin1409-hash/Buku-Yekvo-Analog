@@ -1,0 +1,36 @@
+* AFE C
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.35 kp=200u lambda=.05)
+.model p pmos(level=1 vto=-.35 kp=100u lambda=.05)
+Vdd d 0 1.8
+Vin in 0 dc .55 ac 1 pulse(.55 .55001 1u 1n 1n 200u 400u)
+Rs in g 100k
+Ci g 0 5p
+Cgd g a 0.5p
+M1 a g 0 0 n w=10u l=1u
+Rd d a 20k
+Eb b 0 a 0 1
+Rn b x 20k
+Cn x 0 10p
+Ef e 0 x 0 1
+Rf e f 10k
+Cf f 0 1.3262911924324613e-10
+Ed drv 0 f 0 1
+Ro drv sw 1k
+Ron sw adc 500
+Cs adc 0 20p
+Vtest test 0 pulse(0 1 1u .1n .1n 200u 400u)
+Rt test h 1.5k
+Ch h 0 20p
+.control
+set wr_singlescale
+set numdgt=10
+op
+wrdata C_op.dat v(a) @m1[id] @m1[gm] @m1[gds]
+ac dec 500 1 100Meg
+wrdata C_ac.dat v(g) v(a) v(x) v(f) v(adc)
+tran 5n 161u
+wrdata C_tr.dat v(adc) v(x) v(h)
+quit
+.endc
+.end

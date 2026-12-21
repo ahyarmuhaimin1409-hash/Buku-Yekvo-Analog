@@ -1,0 +1,23 @@
+* f3a_load.cir - Kegagalan 3A: CS (kontrak 1) langsung membebani RL yang makin kecil
+.title 3A Heavy load on the gain stage
+.include models_ch3.inc
+VDD  vdd 0 3.3
+VSEN sen 0 DC 0.95 AC 1
+RSEN sen g 20k
+M1   out g s 0 NMOS_STD W=50u L=1u
+RS   s 0 470
+RD   vdd out 15k
+* beban dikopel AC -> titik Q tidak berubah, hanya Rout,eff yang dibebani
+CC   out ld 100u
+RL   ld 0 1e12
+.control
+foreach r 1e12 1e6 200e3 100e3 50e3 20e3 10e3 5e3 2e3
+  alter RL $r
+  echo "===== RL = $r"
+  op
+  print @m1[id] v(out)
+  ac lin 1 1k 1k
+  print mag(v(ld))
+end
+.endc
+.end

@@ -1,0 +1,22 @@
+.title 2.11 Compliance sweep of branch C (backbone v2)
+.param RSV=5.24k
+.include models.inc
+VDD vdd 0 3.3
+.include backbone_core.inc
+.include startup.inc
+.include bank_remoteA_current.inc
+VMA vdd la 0
+RLA la oa 82.5k
+VMB vdd lb 0
+RLB lb ob 41.25k
+VOC oc 0 1.65
+.nodeset v(vbn)=0.9 v(vbp)=2.4
+.control
+set wr_singlescale
+set wr_vecnames
+dc VOC 0 3.3 0.005
+let vo=v(oc)
+let io=-i(VOC)
+wrdata compl_C.csv vo io
+.endc
+.end

@@ -1,0 +1,17 @@
+* psrr
+.options reltol=1e-6 vntol=1e-9
+Vin d 0 dc 1.8 ac 1
+Ein r 0 d 0 .002
+Rcore r x 10k
+Cx x 0 10p
+Ebuf b 0 x 0 1
+Ro b out 10
+Co out 0 50p
+.control
+set wr_singlescale
+set numdgt=10
+ac dec 40 10 10Meg
+wrdata psrr.dat v(out)
+quit
+.endc
+.end

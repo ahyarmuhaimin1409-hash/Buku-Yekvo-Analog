@@ -1,0 +1,17 @@
+* Bab 5 - NMOS differential pair with diode-connected PMOS mirror
+VDD vdd 0 1.8
+VCM cm 0 0.95
+VDIFF vd 0 DC 0 AC 1
+EPLUS inp cm vd 0 0.5
+EMINUS inn cm vd 0 -0.5
+ITAIL tail 0 100u
+M1 left inp tail 0 NMOD W=2u L=1u
+M2 out inn tail 0 NMOD W=2u L=1u
+M3 left left vdd vdd PMOD W=5u L=1u
+M4 out left vdd vdd PMOD W=5u L=1u
+VLOAD loadref 0 1.15
+RLOAD out loadref 300k
+CLOAD out 0 2p
+.model NMOD NMOS (LEVEL=1 VTO=0.45 KP=1.2m LAMBDA=0.12)
+.model PMOD PMOS (LEVEL=1 VTO=-0.45 KP=0.48m LAMBDA=0.12)
+.end

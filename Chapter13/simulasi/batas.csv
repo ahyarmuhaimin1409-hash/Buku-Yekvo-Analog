@@ -1,0 +1,9 @@
+Parameter,Batas,Asal
+Catu,"1,6–2 V",Buku
+Suhu,−20 hingga 85 °C,Buku
+Vref,800 ±4 mV,Desain latihan
+Bias,"10 µA ±0,5%",Desain latihan
+MC,≥99% memenuhi ±4 mV pada kondisi nominal,Model Gaussian
+PSRR,≥50 dB dari 10 Hz sampai 10 MHz,Target latihan
+Beban,0 hingga 20 µA,Model penerima
+Proses pabrik,Tidak tersedia,OPEN

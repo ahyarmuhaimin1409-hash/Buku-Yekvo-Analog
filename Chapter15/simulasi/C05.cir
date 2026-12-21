@@ -1,0 +1,18 @@
+* C05
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+Istart 0 q pulse(0 2u 1n .1n .1n 300n 20u)
+Cq q 0 1p
+Rq q 0 1meg
+.options method=gear
+Bbias 0 q i=(v(q)>.25) ? 1u : 0
+.control
+set wr_singlescale
+set numdgt=10
+tran 2n 10u
+wrdata C05.dat v(q)
+quit
+.endc
+.end

@@ -1,0 +1,9 @@
+digraph A {
+rankdir=LR;graph[nodesep=.23,ranksep=.28]; node[shape=box style="filled,rounded" fontname="DejaVu Sans" fontsize=11 color="#137971" fillcolor="#E3F2F1"];edge[color="#264663"]
+"Pin V"->"25 PGA V"->"27 LPF V"->"29 S/H V"->"30 ADC V/I"->"DATA + VALID"
+"Pin I"->"26 PGA I"->"27 LPF I"->"29 S/H I"->"30 ADC V/I"
+"20 VREF"->"30 ADC V/I"; "20 VREF"->"REF_GOOD"->"DATA + VALID"
+"VCM"->"25 PGA V";"VCM"->"26 PGA I"
+"Clock"->"29 S/H V";"Clock"->"29 S/H I";"Clock"->"CLK_OK"->"DATA + VALID"
+"BOR / FAULT"->"DATA + VALID"
+}

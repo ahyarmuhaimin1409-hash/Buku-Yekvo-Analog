@@ -1,0 +1,45 @@
+
+* =========================================
+* SECTION 2.9 - TRANSIENT STARTUP
+* CURRENT MEASUREMENT CORRECTED
+* =========================================
+
+.title Section 2.9 - Current Mirror Startup
+
+* Supply ramp
+VDD vdd 0 PWL(0 0 100n 0 1u 3.3)
+
+* Reference branch current measurement
+VMEASREF vdd nref 0
+RREF nref bias 120k
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+
+* Output branch current measurement
+VMEASOUT vdd nload 0
+RLOAD nload out 100k
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+
+* MOSFET model
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+
+* Transient simulation
+tran 10n 50u
+
+* Voltage data
+let v_bias = v(bias)
+let v_out = v(out)
+
+* Actual transient branch currents
+let i_ref = i(VMEASREF)
+let i_out = i(VMEASOUT)
+
+* Export data
+wrdata startup_transient_29.csv v_bias v_out i_ref i_out
+
+.endc
+.end

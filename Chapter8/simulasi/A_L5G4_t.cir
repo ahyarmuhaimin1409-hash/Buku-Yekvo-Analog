@@ -1,0 +1,33 @@
+* AFE A_L5G4_t
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.35 kp=200u lambda=.05)
+.model p pmos(level=1 vto=-.35 kp=100u lambda=.05)
+Vdd d 0 1.8
+M1 m fb s 0 n w=9u l=1u
+M2 x u s 0 n w=9u l=1u
+M3 m m d d p w=18u l=1u
+M4 x m d d p w=17.15u l=1u
+M5 s bn 0 0 n w=18u l=1u
+.model n6 nmos(level=1 vto=.65 kp=200u lambda=.05)
+M6 o x 0 0 n6 w=90u l=1u
+M7 o bp d d p w=180u l=1u
+Vbn bn 0 .5
+Vbp bp 0 1.3
+Cm m 0 .1p
+Cx x 0 .2p
+Cc x o 3p
+Cl o 0 5p
+Bref ret 0 v=0.9+(v(o)-0.9)/4
+Efb fb 0 ret 0 1
+Bu u 0 v=max(v(src),0.845)
+Vin src 0 ac 1 pwl(0 0.9 1u 0.9 1.001u 0.905 4u 0.905 4.001u 0.9 6u 0.9 6.001u 0.9500000000000001 9u 0.9500000000000001 9.001u 0.9 12u 0.9 12.001u 0.05 15u 0.05 15.001u 0.9 19u 0.9)
+.control
+set wr_singlescale
+set numdgt=10
+ac dec 100 1 1G
+wrdata A_L5G4_t_closed.dat v(o)
+tran 2n 19u
+wrdata A_L5G4_t_tr.dat v(o) v(x) v(s) v(u)
+quit
+.endc
+.end

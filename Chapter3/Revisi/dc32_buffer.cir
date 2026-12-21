@@ -1,0 +1,47 @@
+* dc32_buffer.cir - Pemeriksaan Desain 3.2: sensor RS=20k ke beban RL=5k, langsung vs lewat source follower
+.title DC3.2 Direct connection vs source follower buffer
+.include models_ch3.inc
+VDD vdd 0 3.3
+
+* ===== Jalur 1: sensor DISAMBUNG LANGSUNG ke beban =====
+VS1  s1 0 DC 0 AC 1
+RS1  s1 d1 20k
+RL1  d1 0 5k
+
+* ===== Jalur 2: sensor -> source follower -> beban =====
+* DC 2.0 V = titik kerja sensor (supaya follower punya headroom)
+VS2  s2 0 DC 2.0 AC 1
+RS2  s2 g2 20k
+* follower: drain ke VDD, output di source. W/L dipilih agar VOV=0.2 V pada 333 uA -> gm=3.33 mS -> 1/gm = 300 Ohm
+M1   vdd g2 src 0 NMOS_STD W=166.7u L=1u
+IB   src 0 333.3u
+* beban 5k dikopel AC (kapasitor) supaya titik DC follower tidak berubah
+CC   src ld 100u
+RL2  ld 0 5k
+* sumber arus uji untuk mengukur Zout (awal AC = 0)
+IT   0 src DC 0 AC 0
+
+.control
+op
+echo "===== TITIK KERJA FOLLOWER"
+print v(g2) v(src) @m1[id] @m1[gm] @m1[gds] @m1[vdsat]
+let vgs=v(g2)-v(src)
+print vgs
+
+ac lin 1 1k 1k
+echo "===== GAIN AC (vs = 1 V)"
+let direct=mag(v(d1))
+let at_gate=mag(v(g2))
+let at_load=mag(v(ld))
+print direct at_gate at_load
+
+* --- ukur Zout follower: matikan sinyal, lepas beban, suntik arus uji 1 A AC ---
+alter @VS2[acmag]=0
+alter @IT[acmag]=1
+alter RL2 1e12
+ac lin 1 1k 1k
+echo "===== ZOUT FOLLOWER (V/A = Ohm)"
+let zout=mag(v(src))
+print zout
+.endc
+.end

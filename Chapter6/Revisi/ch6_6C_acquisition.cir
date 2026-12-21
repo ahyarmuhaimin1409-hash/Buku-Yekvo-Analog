@@ -1,0 +1,40 @@
+* Ch6 6C - ADC acquisition: driver (Rout) -> RON -> CSAMP, step 0 -> 1.2 V di t = 10 ns
+* Error dibaca 100 ns setelah step (t = 110 ns). Prediksi di dokumen (error vs 1.2 V):
+*   nominal  Rout=500 , RON=1k, CSAMP=5p : tau 7.5 ns , error 1.62e-6 -> 1.9 uV   (0.007 LSB)
+*   Rout=3k                              : tau 20 ns  , error 6.74e-3 -> 8.09 mV  (27.6 LSB)
+*   CSAMP=20p (Rout=500)                 : tau 30 ns  , error 3.57e-2 -> 42.8 mV  (146 LSB)
+* 1 LSB = 293 uV (12-bit, 1.2 Vpp). Kriteria lolos: error <= 1.22e-4 x 1.2 V = 146.5 uV.
+* Opsi reltol/vntol diketatkan supaya error ~2 uV tidak tenggelam di toleransi solver.
+* Jalankan: ngspice -b -o acq_log.txt ch6_6C_acquisition.cir
+* Kirim balik: acq_log.txt dan tiga file acq_*.csv (kolom: waktu, v(s)).
+
+.options reltol=1e-6 vntol=1n abstol=1e-15
+
+Vdrv drv 0 PULSE(0 1.2 10n 1p 1p 1u 2u)
+Rout drv a 500
+Ron  a s 1k
+Csamp s 0 5p
+
+.control
+echo "== nominal: Rout=500, RON=1k, CSAMP=5p =="
+tran 0.05n 300n 0 0.05n
+wrdata acq_nominal.csv v(s)
+meas tran vend_nominal FIND v(s) AT=110n
+print vend_nominal
+
+echo "== serangan 6C: Rout=3k =="
+alter Rout = 3k
+tran 0.05n 300n 0 0.05n
+wrdata acq_rout3k.csv v(s)
+meas tran vend_rout3k FIND v(s) AT=110n
+print vend_rout3k
+
+echo "== CSAMP=20p, Rout=500 =="
+alter Rout = 500
+alter Csamp = 20p
+tran 0.05n 300n 0 0.05n
+wrdata acq_csamp20p.csv v(s)
+meas tran vend_csamp20p FIND v(s) AT=110n
+print vend_csamp20p
+.endc
+.end

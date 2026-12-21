@@ -1,0 +1,23 @@
+.title 2.10C Startup transient WITHOUT startup circuit
+.param RSV=5.24k
+.include models.inc
+* supply ramps 0 -> 3.3 V between 0.1 us and 1.1 us
+VDD vdd 0 PWL(0 0 0.1u 0 1.1u 3.3)
+.include backbone_core.inc
+* startup circuit REMOVED (Failure 2C)
+.include bank_remoteA_current.inc
+.include loads.inc
+.control
+set wr_singlescale
+set wr_vecnames
+tran 10n 50u
+let iref=i(VM1)
+let ia=i(VMA)
+let ib=i(VMB)
+let ic=i(VMC)
+let vbn=v(vbn)
+let vbp=v(vbp)
+let vdd_=v(vdd)
+wrdata startup_v2_removed.csv vdd_ vbn vbp iref ia ib ic
+.endc
+.end

@@ -1,0 +1,51 @@
+CHAPTER 4.6 - ICMR RESULTS
+============================================================
+Number of data points : 6000
+Sweep minimum         : 0.000000 V
+Sweep maximum         : 5.999000 V
+Reference VCM         : 2.000000 V
+Reference tail current: 99.976970 uA
+Reference VOD         : -3.243679 mV
+
+M1 saturation
+Lower valid limit : 0.800000 V
+Upper valid limit : 5.266000 V
+First lower failure: 0.799000 V
+First upper failure: 5.267000 V
+
+M2 saturation
+Lower valid limit : 0.801000 V
+Upper valid limit : 5.270000 V
+First lower failure: 0.800000 V
+First upper failure: 5.271000 V
+
+M3 saturation
+Lower valid limit : 1.416000 V
+Upper valid limit : 5.999000 V
+First lower failure: 1.415000 V
+
+All MOSFETs saturation
+Lower valid limit : 1.416000 V
+Upper valid limit : 5.266000 V
+First lower failure: 1.415000 V
+First upper failure: 5.267000 V
+
+Tail current tolerance
+Lower valid limit : 1.500000 V
+Upper valid limit : 2.523000 V
+First lower failure: 1.499000 V
+First upper failure: 2.524000 V
+
+Final ICMR
+Lower valid limit : 1.500000 V
+Upper valid limit : 2.523000 V
+First lower failure: 1.499000 V
+First upper failure: 2.524000 V
+
+FIRST ICMR DIVERGENCE
+Lower divergence: 1.499000 V
+Failed criteria: Tail current tolerance
+Upper divergence: 2.524000 V
+Failed criteria: Tail current tolerance
+Final ICMR: 1.500000 V to 2.523000 V
+ICMR width: 1.023000 V

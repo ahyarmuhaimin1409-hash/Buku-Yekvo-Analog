@@ -1,0 +1,29 @@
+* f3b_wrong_topology.cir - Kegagalan 3B: sensor TEGANGAN berimpedansi tinggi (20 mV, 20k) dipaksa ke input common-gate
+.title 3B Voltage sensor driving a common-gate input
+.include models_ch3.inc
+VDD  vdd 0 3.3
+VBG  vbg 0 1.4
+VBT  vbt 0 0.9
+* sensor tegangan: 20 mV puncak, resistansi dalam 20k, dikopel AC ke node source CG
+VSEN sen 0 DC 0 AC 1 SIN(0 20m 1k)
+RSEN sen term 20k
+CC   term src 100u
+* tahap common-gate yang sama dengan ch3_cg.cir (tanpa sensor arus)
+MT   src vbt 0 0 NMOS_STD W=100u L=1u
+M1   out vbg src 0 NMOS_STD W=100u L=1u
+RD   vdd out 6.5k
+.control
+op
+echo "===== OP"
+print v(src) v(out) @m1[id]
+ac lin 1 1k 1k
+echo "===== AC (sensor 1 V tanpa beban)"
+let at_terminal=mag(v(term))
+let gain_out=mag(v(out))
+print at_terminal gain_out
+tran 2u 3m
+meas tran sensor_open_pk MAX v(sen)  from=1m to=3m
+meas tran terminal_pk    MAX v(term) from=1m to=3m
+meas tran out_pp         PP  v(out)  from=1m to=3m
+.endc
+.end

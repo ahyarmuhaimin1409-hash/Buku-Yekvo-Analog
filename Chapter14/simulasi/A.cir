@@ -1,0 +1,27 @@
+* A
+.options reltol=1e-6 vntol=1e-9
+Vcore core g pulse(.79 .8 1u .1n .1n 10u 20u) ac 1
+Rcore core raw 100k
+Rx raw x 150.0
+Cx x g 1300.0f
+Ea a g x g 1
+Eb b g x g 1
+Ra a va 6.0
+Rb b vb 6.0
+Ca va g 12.0f
+Cb vb g 12.0f
+Rla va g 8k
+Rlb vb g 8k
+Rg g 0 0.5
+Cg g 0 16.0f
+Isw 0 g pulse(0 2m 3u 5n 5n 100n 500n)
+.control
+set wr_singlescale
+set numdgt=10
+ac dec 100 1k 10G
+wrdata A_ac.dat v(x,g) v(va)
+tran 1n 4u
+wrdata A.dat v(x,g) v(va) v(vb) v(g)
+quit
+.endc
+.end

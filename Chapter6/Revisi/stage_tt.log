@@ -1,0 +1,158 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ch6 batch 2 - stage 1 transistor-level, sky130a 1.8 v   (belum diuji, ditulis tanpa ngspice)
+
+=== T1 .op nominal (VCM=0.9, IREF=90u) ===
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(outp) = 1.087158e+00
+v(outn) = 1.087158e+00
+v(tail) = 7.544590e-02
+v(sa) = 2.180144e-01
+v(vgref) = 6.267310e-01
+@m.xm1.msky130_fd_pr__nfet_01v8[gm] = 6.456028e-04
+@m.xm1.msky130_fd_pr__nfet_01v8[id] = 3.564211e-05
+@m.xm1.msky130_fd_pr__nfet_01v8[vth] = 6.113563e-01
+@m.xm1.msky130_fd_pr__nfet_01v8[vdsat] = 9.224401e-02
+@m.xmt.msky130_fd_pr__nfet_01v8[id] = 7.128422e-05
+@m.xmt.msky130_fd_pr__nfet_01v8[vdsat] = 8.768423e-02
+=== T2 sweep VCM 0.3-1.5 V (diff DC = +1mV dan -1mV, gain dibaca dari selisihnya) ===
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  3.00000e-01 Reference value :  8.00000e-01 Reference value :  1.36000e+00
+No. of Data Rows : 61
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  6.20000e-01 Reference value :  1.18000e+00
+No. of Data Rows : 61
+=== T3 serangan 6B: IREF 90u -> 45u ===
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+v(outp) = 1.382950e+00
+v(outn) = 1.382950e+00
+v(tail) = 1.586675e-01
+v(sa) = 2.420773e-01
+=== T4 gain loaded vs unloaded (AC, diff 1 V) ===
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 51
+Rload_diff = 1e12 , |Ad| di 1 Hz:
+mag(vod)[0] = 3.075584e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 51
+Rload_diff = 200k , |Ad| di 1 Hz:
+mag(vod)[0] = 2.568853e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  1.00000e+00
+No. of Data Rows : 51
+Rload_diff = 2meg , |Ad| di 1 Hz:
+mag(vod)[0] = 3.016089e+00
+=== T5 transient 50 Hz, 3 periode ===
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vcm                                        0.9
+amp                                       0.02
+dcd                                          0
+sine                                         0
+spd                                        0.9
+snd                                        0.9
+sp                                         0.9
+sn                                         0.9
+gp                                         0.9
+gn                                         0.9
+vgref                                 0.626731
+tail                                 0.0754459
+outn                                   1.08716
+sa                                    0.218014
+outp                                   1.08716
+sb                                    0.218014
+bd2#branch                          1.0842e-19
+bd1#branch                          1.0842e-19
+bsine#branch                                 0
+vac2#branch                         1.0842e-19
+vac1#branch                         1.0842e-19
+vdcd#branch                                  0
+vamp#branch                                  0
+vcm#branch                         2.16946e-19
+vdd#branch                        -0.000161284
+
+ Reference value :  3.54560e-03 Reference value :  1.14456e-02 Reference value :  1.91056e-02 Reference value :  2.79456e-02 Reference value :  3.55056e-02 Reference value :  4.72456e-02
+No. of Data Rows : 3008
+diff in = 20m pk:
+vecmax(vod) = 6.150514e-02
+vecmin(vod) = -6.15051e-02
+vecmax(v(outp)) = 1.117849e+00
+vecmin(v(outp)) = 1.056344e+00
+vecmax(v(outn)) = 1.117849e+00
+vecmin(v(outn)) = 1.056344e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+vcm                                        0.9
+amp                                       0.05
+dcd                                          0
+sine                                         0
+spd                                        0.9
+snd                                        0.9
+sp                                         0.9
+sn                                         0.9
+gp                                         0.9
+gn                                         0.9
+vgref                                 0.626731
+tail                                 0.0754459
+outn                                   1.08716
+sa                                    0.218014
+outp                                   1.08716
+sb                                    0.218014
+bd2#branch                          1.0842e-19
+bd1#branch                          1.0842e-19
+bsine#branch                                 0
+vac2#branch                         1.0842e-19
+vac1#branch                         1.0842e-19
+vdcd#branch                                  0
+vamp#branch                                  0
+vcm#branch                         2.16946e-19
+vdd#branch                        -0.000161284
+
+ Reference value :  8.06560e-03 Reference value :  2.22856e-02 Reference value :  3.12656e-02 Reference value :  5.84656e-02
+No. of Data Rows : 3008
+diff in = 50m pk:
+vecmax(vod) = 1.536777e-01
+vecmin(vod) = -1.53678e-01
+vecmax(v(outp)) = 1.163613e+00
+vecmin(v(outp)) = 1.009936e+00
+vecmax(v(outn)) = 1.163613e+00
+vecmin(v(outn)) = 1.009936e+00
+Note: Simulation executed from .control section 

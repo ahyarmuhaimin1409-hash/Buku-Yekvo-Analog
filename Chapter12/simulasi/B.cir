@@ -1,0 +1,20 @@
+* B
+.options reltol=1e-6 vntol=1e-9
+Vdd supply 0 1.8
+Ce e 0 1 ic=0
+Be 0 e i=(200000000.0-v(freq))/20
+Bcp 0 ctrl i=50u*max(-1,min(1,v(e)))
+Rf ctrl state 12500
+Cf state 0 100p ic=0.55
+Brail state 0 i=1m*(max(0,v(state)-1.6)+min(0,v(state)-.2))
+Blim u 0 v=max(.2,min(1.6,v(ctrl)))
+Bvco freq 0 v=150000000.0+50Meg*(v(u)-.9)
+Bdiv fb 0 v=v(freq)/20
+.control
+set wr_singlescale
+set numdgt=10
+tran 2n 45u uic
+wrdata B.dat v(e) v(state) v(u) v(freq) v(fb)
+quit
+.endc
+.end

@@ -1,0 +1,17 @@
+kasus,fix,salah_diterima,ditolak
+V0,0,0,2
+V0,1,0,2
+V140,0,9,2
+V140,1,0,13
+V220,0,9,2
+V220,1,0,13
+V300,0,0,11
+V300,1,0,13
+normal,0,0,0
+normal,1,0,0
+hilang,0,5,0
+hilang,1,0,10
+glitch,0,1,0
+glitch,1,0,10
+lambat,0,5,0
+lambat,1,0,10
