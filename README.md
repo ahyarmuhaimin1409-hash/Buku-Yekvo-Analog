@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Analog Designer • Revisi Bab 0–16
 
 Mulai dari [laporan terbaru](Perbaikan/Revisi_Analog.pdf) atau [versi teks](Perbaikan/Pembaruan.md). Laporan ini menjadi acuan pembaruan terhadap dokumen lama. Bab 0 dikoreksi dalam ODT. [Delapan jawaban Bab 3](Chapter3/Revisi/Exit_Gate_3.md) disatukan di foldernya. Bukti Bab 4, 6, 11, 12, 14, 15 dan 16 dirangkum di halaman 3–9. [Matriks Bab 16](Perbaikan/regresi16.csv) membedakan model dari bukti fisik.
@@ -5,6 +6,9 @@ Mulai dari [laporan terbaru](Perbaikan/Revisi_Analog.pdf) atau [versi teks](Perb
 Untuk mengulang eksperimen baru, ekstrak seluruh arsip di salinan kerja. Masuk ke folder Perbaikan dan jalankan `python uji.py` dengan NumPy, SciPy dan ngspice atau libngspice.so.0. File keluaran sebelumnya akan ditimpa. Nama grid49 merujuk lebar 49,925 µm dan grid50 merujuk 50 µm. Kolom pertama berkas DAT adalah nilai sapuan, kolom berikut mengikuti wrdata. Netlist sa memakai nama berdasarkan masukan µV, selisih ambang µV dan kopling fF. Ringkasan hasil eksekusi tersimpan di hasil_run.txt.
 
 ## Arsip awal
+=======
+# Analog Designer • Bab 0–16
+>>>>>>> e5e5eb9e698423aca85924649e55ea45e705514b
 
 Baca [laporan revisi](Revisi_Analog_Designer.pdf) bersama [buku kerja verifikasi](Verifikasi_Analog.xlsx). Laporan baru Bab 3 dan pelengkap Bab 6, 11, 12, 14 dan 16 berada di folder Revisi masing-masing. Pelengkap memperbarui bagian yang masih bertanda OPEN pada laporan lama sesuai batas pengujian yang dijelaskan. Berkas awal tetap disertakan.
 
