@@ -1,0 +1,12 @@
+* 02_Beban
+V1 in 0 PULSE(0.2 1.2 0 5n 5n 100u 200u)
+Rs1 in n1 5k
+Lp1 n1 out1 100n
+Cin1 out1 0 200p
+Rin1 out1 0 100k
+Rs2 in n2 50k
+Lp2 n2 out2 100n
+Cin2 out2 0 200p
+Rin2 out2 0 100k
+.tran 0 60u 0 2n
+.end

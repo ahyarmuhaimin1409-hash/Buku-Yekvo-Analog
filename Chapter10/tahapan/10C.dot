@@ -1,0 +1,1 @@
+digraph G {graph [rankdir=LR, margin=0.15, bgcolor=white];node [shape=box,style="rounded,filled",fillcolor="#E7F4F4",color="#008275",fontname="DejaVu Sans",fontsize=11];edge[color="#153953"];n0 [label="Sensor Vp, Vn"];n1 [label="Batas Rs"];n2 [label="OTA + rasio 50",fillcolor="#173F5C",fontcolor=white];n0->n1;n1->n2;}

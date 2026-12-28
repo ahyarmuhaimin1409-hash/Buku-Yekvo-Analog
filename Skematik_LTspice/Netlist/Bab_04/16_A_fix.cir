@@ -1,0 +1,18 @@
+* 16_A_fix
+V5 rail 0 5
+Vcm cm 0 dc 2 ac 0
+Vd vd 0 dc 0 ac 1
+Ep p cm vd 0 .5
+En n cm vd 0 -.5
+R1 rail a 10k
+Vs1 a d1 0
+Mx d1 p t 0 nx w=10u l=1u
+It t 0 100u
+R2 rail b 10000
+Vs2 b d2 0
+My d2 n t 0 ny w=10u l=1u
+.dc Vcm 1.5 3 .001
+.model nx nmos level=1 vto=.8 kp=100u lambda=.02
+.model ny nmos level=1 vto=0.8 kp=100u lambda=.02
+.options reltol=1e-7 abstol=1e-13
+.end

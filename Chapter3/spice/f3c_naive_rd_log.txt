@@ -1,0 +1,62 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: 3C Naive repair - raise RD to 31.6k
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+===== OP
+@m1[id] = 9.430482e-05
+v(s) = 2.074706e-01
+v(out) = 3.199678e-01
+@m1[vdsat] = 2.235294e-01
+vds = 1.124972e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 8.438707e-01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                        1.131
+sen                                      1.131
+g                                        1.131
+out                                   0.319968
+s                                     0.207471
+vsig#branch                                  0
+vb#branch                                    0
+vdd#branch                        -9.43048e-05
+
+
+No. of Data Rows : 6008
+out_pp              =  3.623876e-02 from=  2.000000e-03 to=  6.000000e-03
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 11.9326 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           0.322009    0           0           0          
+ 1       1000        0.0177862   -180        1           0          
+ 2       2000        0.00209711  -90         0.117907    90         
+ 3       3000        0.000320989 5.6809e-06  0.0180471   180        
+ 4       4000        5.78727e-05 90          0.0032538   270        
+ 5       5000        1.15398e-05 -180        0.000648808 2.61446e-05
+ 6       6000        2.45622e-06 -90         0.000138097 90         
+ 7       7000        5.46889e-07 7.46865e-05 3.07479e-05 180        
+ 8       8000        1.25829e-07 90.0001     7.07454e-06 270        
+ 9       9000        2.96819e-08 -180        1.66881e-06 0.000163008
+
+Note: Simulation executed from .control section 

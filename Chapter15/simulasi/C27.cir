@@ -1,0 +1,19 @@
+* C27
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+M1 a b 0 0 n w=2u l=1u
+M2 b a 0 0 n w=2u l=1u
+M3 a b d d p w=4u l=1u
+M4 b a d d p w=4u l=1u
+Ca a 0 100f ic=.901
+Cb b 0 100f ic=.9
+.control
+set wr_singlescale
+set numdgt=10
+tran 5p 20n uic
+wrdata C27.dat v(a,b)
+quit
+.endc
+.end

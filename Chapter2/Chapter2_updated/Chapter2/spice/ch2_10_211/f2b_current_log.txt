@@ -1,0 +1,14 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: 2.10B Break the bias port - load on branch-A bias node (current-mode distribution)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+Warning from checkvalid: vector il is not available or has zero length.
+Error: RHS "v(il-sweep)" invalid
+Note: Simulation executed from .control section 

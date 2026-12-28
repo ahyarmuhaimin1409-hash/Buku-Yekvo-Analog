@@ -1,0 +1,68 @@
+
+* Chapter 0.12 - Nominal and Controlled Fault
+
+V1 in 0 PULSE(0.2 1.2 0 5n 5n 100u 200u)
+
+* Nominal circuit
+Rs1 in n1 5k
+Lp1 n1 out1 100n
+Cin1 out1 0 200p
+Rin1 out1 0 100k
+
+* Controlled fault circuit
+Rs2 in n2 50k
+Lp2 n2 out2 100n
+Cin2 out2 0 200p
+Rin2 out2 0 100k
+
+.tran 1n 60u 0 1n
+
+.control
+run
+
+* Sampling voltage
+meas tran Vnom FIND v(out1) AT=1u
+meas tran Vfault FIND v(out2) AT=1u
+
+* Theoretical final voltage
+let vf_nom = 1.2*100k/(5k+100k)
+let vf_fault = 1.2*100k/(50k+100k)
+
+* DC loading error
+let dc_nom = (1-vf_nom/1.2)*100
+let dc_fault = (1-vf_fault/1.2)*100
+
+* Settling error
+let error_nom = abs(vf_nom-Vnom)/(100k/105k)*100
+let error_fault = abs(vf_fault-Vfault)/(100k/150k)*100
+
+echo ==== NOMINAL ====
+print vf_nom Vnom dc_nom error_nom
+
+if dc_nom <= 1
+    if error_nom <= 0.1
+        echo NOMINAL: PASS
+    else
+        echo NOMINAL: FAIL
+    end
+else
+    echo NOMINAL: FAIL
+end
+
+echo ==== CONTROLLED FAULT ====
+print vf_fault Vfault dc_fault error_fault
+
+if dc_fault <= 1
+    if error_fault <= 0.1
+        echo FAULT: PASS
+    else
+        echo FAULT: FAIL
+    end
+else
+    echo FAULT: FAIL
+end
+
+plot v(in) v(out1) v(out2)
+
+.endc
+.end

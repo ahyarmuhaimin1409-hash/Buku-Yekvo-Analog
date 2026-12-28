@@ -1,0 +1,45 @@
+* ch3_sf.cir - Kontrak 2: node gain (output CS) harus menggerakkan beban 5k -> source follower
+.title 3.9C Common-source + source follower driving 5k
+.include models_ch3.inc
+VDD  vdd 0 3.3
+VBT  vbt 0 0.9
+* tahap 1: common-source (sama dengan ch3_cs.cir)
+VSEN sen 0 DC 0.95 AC 1 SIN(0.95 20m 1k)
+RSEN sen g 20k
+M1   out g s 0 NMOS_STD W=50u L=1u
+RS   s 0 470
+RD   vdd out 15k
+* tahap 2: source follower, arus bias dari transistor sink MT (bukan sumber ideal)
+M2   vdd out fo 0 NMOS_STD W=150u L=1u
+MT   fo vbt 0 0 NMOS_STD W=150u L=1u
+* beban 5k dikopel AC
+CC   fo ld 100u
+RL   ld 0 5k
+ITO  0 fo DC 0 AC 0
+.control
+set wr_singlescale
+set wr_vecnames
+op
+echo "===== OP"
+print v(out) v(fo) @m2[id] @m2[gm] @mt[id] @mt[vds] @mt[vdsat]
+ac lin 1 1k 1k
+echo "===== AC"
+let av_cs=real(v(out))
+let av_total=real(v(ld))
+let av_sf=real(v(ld)/v(out))
+print av_cs av_sf av_total
+alter @VSEN[acmag]=0
+alter @ITO[acmag]=1
+alter RL 1e12
+ac lin 1 1k 1k
+let zout_sf=mag(v(fo))
+print zout_sf
+alter RL 5k
+alter @VSEN[acmag]=1
+alter @ITO[acmag]=0
+tran 2u 3m
+wrdata ch3_sf_tran.csv v(sen) v(out) v(ld)
+meas tran load_pp PP v(ld) from=1m to=3m
+meas tran fo_min MIN v(fo) from=1m to=3m
+.endc
+.end

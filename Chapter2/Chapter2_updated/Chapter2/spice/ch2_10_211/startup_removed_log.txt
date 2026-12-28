@@ -1,0 +1,35 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: 2.10C Startup transient WITHOUT startup circuit
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                          0
+vbn                                          0
+vbp                                          0
+ns                                 5.42141e-27
+n3                                           0
+oa                                   -8.25e-10
+ob                                  -4.125e-10
+oc                                   -1.65e-10
+la                                           0
+lb                                           0
+lc                                           0
+vmc#branch                               1e-14
+vmb#branch                               1e-14
+vma#branch                               1e-14
+vm1#branch                               1e-14
+vdd#branch                              -5e-14
+
+
+No. of Data Rows : 5014
+Note: Simulation executed from .control section 

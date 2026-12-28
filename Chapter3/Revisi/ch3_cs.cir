@@ -1,0 +1,48 @@
+* ch3_cs.cir - Kontrak 1: sensor tegangan 20 mV (RSEN 20k) -> common-source dengan degeneration
+.title 3.9C Common-source stage (gain ~ -10)
+.include models_ch3.inc
+VDD  vdd 0 3.3
+* sensor: DC bias 0.95 V + sinyal 20 mV puncak 1 kHz + AC 1 (untuk analisis AC)
+VSEN sen 0 DC 0.95 AC 1 SIN(0.95 20m 1k)
+RSEN sen g 20k
+M1   out g s 0 NMOS_STD W=50u L=1u
+RS   s 0 470
+RD   vdd out 15k
+* arus uji untuk mengukur Zout (awal AC=0)
+ITO  0 out DC 0 AC 0
+.control
+set wr_singlescale
+set wr_vecnames
+op
+echo "===== OP"
+print v(g) v(s) v(out) @m1[id] @m1[gm] @m1[gds] @m1[vdsat]
+let vds=v(out)-v(s)
+print vds
+* --- transfer DC: polaritas & jendela linier
+dc VSEN 0.6 1.6 0.002
+let vin=v(sen)
+let vout=v(out)
+wrdata ch3_cs_dc.csv vin vout
+* --- gain AC & beban ke sensor
+ac lin 1 1k 1k
+echo "===== AC"
+let av=real(v(out))
+let gate_ratio=mag(v(g))
+print av gate_ratio
+* --- Zout
+alter @VSEN[acmag]=0
+alter @ITO[acmag]=1
+ac lin 1 1k 1k
+let zout=mag(v(out))
+print zout
+alter @VSEN[acmag]=1
+alter @ITO[acmag]=0
+* --- transien 20 mV puncak
+tran 2u 3m
+let vout_t=v(out)
+wrdata ch3_cs_tran.csv v(sen) vout_t
+meas tran out_pp PP v(out) from=1m to=3m
+meas tran out_max MAX v(out) from=1m to=3m
+meas tran out_min MIN v(out) from=1m to=3m
+.endc
+.end

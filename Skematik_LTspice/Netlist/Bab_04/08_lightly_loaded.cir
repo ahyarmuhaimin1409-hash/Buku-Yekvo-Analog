@@ -1,0 +1,16 @@
+* 08_lightly_loaded
+VDD vdd 0 DC 5
+VCM cm 0 DC 2
+VDIFF vd 0 DC 0
+EPLUS inp cm vd 0 0.5
+EMINUS inn cm vd 0 -0.5
+RD1 vdd outp 10k
+M1 outp inp tail 0 NM W=10u L=1u
+ITAIL tail 0 DC 100u
+RD2 vdd outn 10k
+M2 outn inn tail 0 NM W=10u L=1u
+RL1 vdd outp 1G
+RL2 vdd outn 1G
+.dc VDIFF -20m 20m .1m
+.model NM NMOS (LEVEL=1 VTO=0.8 KP=100u LAMBDA=0.02)
+.end

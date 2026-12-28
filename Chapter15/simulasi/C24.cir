@@ -1,0 +1,17 @@
+* C24
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+Vref b 0 1.2
+Rout b o 100
+Cdec o 0 10n
+I1 o 0 pulse(0 1m 10n .01n .01n 20n 1u)
+.control
+set wr_singlescale
+set numdgt=10
+tran .1n 100n
+wrdata C24.dat v(o)
+quit
+.endc
+.end

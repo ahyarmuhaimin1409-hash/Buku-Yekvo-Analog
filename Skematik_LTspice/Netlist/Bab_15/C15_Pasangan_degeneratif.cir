@@ -1,0 +1,16 @@
+* C15_Pasangan_degeneratif
+Vdd d 0 1.8
+Vip a 0 .9 ac .5
+Vin b 0 .9 ac .5 180
+R1 d l 10000
+M1 l a sa 0 n w=12.5u l=1u
+Ra sa t 500
+It t 0 100u
+R2 d o 10000
+M2 o b sb 0 n w=12.5u l=1u
+Rb sb t 500
+.ac dec 30 10 100meg
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.end

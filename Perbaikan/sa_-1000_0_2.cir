@@ -1,0 +1,37 @@
+sa_-1000_0_2
+Vdd dd 0 1.8
+Vclk ck 0 pulse(0 1.8 10n .2n .2n 300n 600n)
+Vp p 0 0.9995
+Vn n 0 1.0005
+Rp p gp 5k
+Rn n gn 5k
+Cp gp 0 2p
+Cn gn 0 2p
+Ckp x gp 2f
+Ckn y gn 2f
+.model N nmos level=1 vto=.45 kp=100u lambda=.02
+.model Np nmos level=1 vto=0.45 kp=100u lambda=.02
+.model P pmos level=1 vto=-.45 kp=50u lambda=.02
+Mtail t ck 0 0 N w=12u l=1u
+M1 x gp t 0 Np w=10u l=1u
+M2 y gn t 0 N w=10u l=1u
+M3 a b x 0 N w=4u l=1u
+M4 b a y 0 N w=4u l=1u
+M5 a b dd dd P w=8u l=1u
+M6 b a dd dd P w=8u l=1u
+M7 a ck dd dd P w=6u l=1u
+M8 b ck dd dd P w=6u l=1u
+M9 x ck dd dd P w=6u l=1u
+M10 y ck dd dd P w=6u l=1u
+Cx x 0 50f
+Cy y 0 50f
+Ca a 0 500f
+Cb b 0 500f
+.options reltol=1e-7 abstol=1e-13
+.control
+set wr_singlescale
+set numdgt=12
+tran .1n 271n
+wrdata sa_-1000_0_2.dat v(b,a) v(gp,gn) v(gp) v(gn)
+.endc
+.end

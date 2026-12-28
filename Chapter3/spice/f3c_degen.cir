@@ -1,0 +1,47 @@
+* f3c_degen.cir - Kegagalan 3C: degeneration dinaikkan (arus Q dijaga ~104 uA dengan menaikkan bias gate)
+.title 3C Excessive degeneration
+.include models_ch3.inc
+VDD  vdd 0 3.3
+* bias gate (DC) + sinyal sensor 20 mV puncak (seri)
+VB   b 0 0.95
+VSIG sen b DC 0 AC 1 SIN(0 20m 1k)
+RSEN sen g 20k
+M1   out g s 0 NMOS_STD W=50u L=1u
+RS   s 0 470
+RD   vdd out 15k
+.control
+* pasangan (RS, VG) dari model_ch3.py agar ID tetap ~104 uA
+foreach k 0 1 2 3 4
+  if $k = 0
+    alter RS 1e-3
+    alter VB 0.901
+  end
+  if $k = 1
+    alter RS 470
+    alter VB 0.950
+  end
+  if $k = 2
+    alter RS 1000
+    alter VB 1.005
+  end
+  if $k = 3
+    alter RS 2200
+    alter VB 1.131
+  end
+  if $k = 4
+    alter RS 10000
+    alter VB 1.946
+  end
+  echo "===== KASUS $k"
+  op
+  print @rs[resistance] @m1[id] @m1[gm] v(s) v(out) @m1[vdsat]
+  let vds=v(out)-v(s)
+  print vds
+  ac lin 1 1k 1k
+  print mag(v(out))
+  tran 1u 6m
+  fourier 1k v(out)
+  meas tran out_pp PP v(out) from=2m to=6m
+end
+.endc
+.end

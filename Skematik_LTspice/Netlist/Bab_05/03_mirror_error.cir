@@ -1,0 +1,9 @@
+* 03_mirror_error
+VDD vdd 0 1.8
+MREF ref ref vdd vdd PMOD W=5u L=1u
+VREF ref 0 1.15
+MOUT out ref vdd vdd PMOD W=5u L=1u
+VOUT out 0 1.15
+.dc VOUT .5 1.6 .005
+.model PMOD PMOS (LEVEL=1 VTO=-0.45 KP=0.48m LAMBDA=0.12)
+.end

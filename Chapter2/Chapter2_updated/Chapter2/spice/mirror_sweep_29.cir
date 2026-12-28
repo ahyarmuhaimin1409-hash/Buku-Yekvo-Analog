@@ -1,0 +1,45 @@
+
+* =========================================
+* SECTION 2.9 - MIRROR OUTPUT SWEEP
+* =========================================
+
+.title Section 2.9 - NMOS Current Mirror Output Sweep
+
+* Supply
+VDD vdd 0 3.3
+
+* Reference branch
+RREF vdd bias 120k
+
+* NMOS Current Mirror
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+
+* Sweep voltage source
+VSWEEP out 0 0
+
+* MOSFET model
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+
+* Sweep VOUT from 0 V to 3.3 V
+* Step size = 0.01 V
+dc VSWEEP 0 3.3 0.01
+
+* Save output voltage and current
+let vout_data = v(out)
+let iout_data = i(VSWEEP)
+
+* Save reference current
+let iref_data = @rref[i]
+
+* Export data
+wrdata mirror_sweep_29.csv vout_data iout_data iref_data
+
+.endc
+
+.end

@@ -1,0 +1,18 @@
+* 03_Buffer
+V1 in 0 PULSE(0.2 1.2 0 5n 5n 100u 200u)
+Rs1 in sense1 5k
+Rbuf1 sense1 0 10Meg
+Ebuf1 buf1 0 sense1 0 1
+Rout1 buf1 n1 100
+Lp1 n1 out1 100n
+Cin1 out1 0 200p
+Rin1 out1 0 100k
+Rs2 in sense2 50k
+Rbuf2 sense2 0 10Meg
+Ebuf2 buf2 0 sense2 0 1
+Rout2 buf2 n2 100
+Lp2 n2 out2 100n
+Cin2 out2 0 200p
+Rin2 out2 0 100k
+.tran 0 60u 0 2n
+.end

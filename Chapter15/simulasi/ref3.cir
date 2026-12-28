@@ -1,0 +1,14 @@
+* ref3
+.options reltol=1e-6 vntol=1e-9
+Vref d 0 1.2
+R1 d v 5000
+C1 v 0 100p
+I1 v 0 pulse(0 200u 100n .1n .1n 20n 1u)
+.control
+set wr_singlescale
+set numdgt=10
+tran .5n 4u
+wrdata ref3.dat v(v)
+quit
+.endc
+.end

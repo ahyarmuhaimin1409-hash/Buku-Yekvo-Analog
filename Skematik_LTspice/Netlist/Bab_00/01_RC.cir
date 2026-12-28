@@ -1,0 +1,6 @@
+* 01_RC
+V1 in 0 PULSE(0.2 1.2 0 1n 1n 10u 20u)
+RS in out 1k
+CTOTAL out 0 300p
+.tran 0 3u 0 1n
+.end

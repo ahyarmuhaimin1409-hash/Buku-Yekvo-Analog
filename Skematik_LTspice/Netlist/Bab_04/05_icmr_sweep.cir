@@ -1,0 +1,17 @@
+* 05_icmr_sweep
+VDD vdd 0 DC 5
+VCM cm 0 DC 2
+VDIFF vd 0 DC 1m
+EPLUS inp cm vd 0 0.5
+EMINUS inn cm vd 0 -0.5
+RD1 vdd outp 10k
+VS1 outp d1 DC 0
+M1 d1 inp tail 0 NM W=10u L=1u
+RD2 vdd outn 10k
+VS2 outn d2 DC 0
+M2 d2 inn tail 0 NM W=10u L=1u
+VBIAS bias 0 DC 1.1134
+M3 tail bias 0 0 NM W=20u L=1u
+.dc VCM 0 6 .001
+.model NM NMOS (LEVEL=1 VTO=0.8 KP=100u LAMBDA=0.02)
+.end

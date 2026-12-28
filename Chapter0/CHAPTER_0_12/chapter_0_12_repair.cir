@@ -1,0 +1,114 @@
+
+* Chapter 0.12 - Repair and Regression Test
+
+* Input voltage
+V1 in 0 PULSE(0.2 1.2 0 5n 5n 100u 200u)
+
+* =====================================
+* NOMINAL CIRCUIT AFTER REPAIR
+* =====================================
+
+Rs1 in sense1 5k
+
+* Buffer input resistance
+Rbuf1 sense1 0 10Meg
+
+* Unity gain voltage buffer
+Ebuf1 buf1 0 sense1 0 1
+
+* Buffer output resistance
+Rout1 buf1 n1 100
+
+* ADC interface
+Lp1 n1 out1 100n
+Cin1 out1 0 200p
+Rin1 out1 0 100k
+
+* =====================================
+* CONTROLLED FAULT AFTER REPAIR
+* =====================================
+
+Rs2 in sense2 50k
+
+Rbuf2 sense2 0 10Meg
+
+Ebuf2 buf2 0 sense2 0 1
+
+Rout2 buf2 n2 100
+
+Lp2 n2 out2 100n
+Cin2 out2 0 200p
+Rin2 out2 0 100k
+
+* =====================================
+* TRANSIENT ANALYSIS
+* =====================================
+
+.tran 0.1n 3u 0 0.1n
+
+.control
+
+run
+
+* Measure initial output voltage
+meas tran vi_nom FIND v(out1) AT=0
+meas tran vi_fault FIND v(out2) AT=0
+
+* Measure output voltage at 1 us
+meas tran Vnom FIND v(out1) AT=1u
+meas tran Vfault FIND v(out2) AT=1u
+
+* Measure settled output voltage
+meas tran vf_nom FIND v(out1) AT=3u
+meas tran vf_fault FIND v(out2) AT=3u
+
+* DC loading error
+let dc_nom = abs(1.2-vf_nom)/1.2*100
+let dc_fault = abs(1.2-vf_fault)/1.2*100
+
+* Settling error
+let error_nom = abs(vf_nom-Vnom)/abs(vf_nom-vi_nom)*100
+
+let error_fault = abs(vf_fault-Vfault)/abs(vf_fault-vi_fault)*100
+
+* =====================================
+* NOMINAL REGRESSION
+* =====================================
+
+echo ==== REPAIRED NOMINAL ====
+
+print vi_nom vf_nom Vnom dc_nom error_nom
+
+if dc_nom <= 1
+    if error_nom <= 0.1
+        echo NOMINAL: PASS
+    else
+        echo NOMINAL: FAIL
+    end
+else
+    echo NOMINAL: FAIL
+end
+
+* =====================================
+* FAULT REGRESSION
+* =====================================
+
+echo ==== REPAIRED FAULT ====
+
+print vi_fault vf_fault Vfault dc_fault error_fault
+
+if dc_fault <= 1
+    if error_fault <= 0.1
+        echo FAULT: PASS
+    else
+        echo FAULT: FAIL
+    end
+else
+    echo FAULT: FAIL
+end
+
+* Plot voltage response
+plot v(in) v(out1) v(out2)
+
+.endc
+.end

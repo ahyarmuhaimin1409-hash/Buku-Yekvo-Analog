@@ -1,0 +1,44 @@
+* dc32_tran.cir - Pemeriksaan Desain 3.2 (transien): langsung vs follower 333 uA vs follower 100 uA
+.title DC3.2 Transient: what the bias current buys
+.include models_ch3.inc
+VDD vdd 0 3.3
+* sinyal sensor: 1 V puncak, 1 kHz (di atas DC 2.0 V untuk jalur follower)
+VSA sa 0 SIN(0 1 1k)
+VSB sb 0 SIN(2.0 1 1k)
+
+* Jalur 1: langsung
+RSA sa da 20k
+RLA da 0 5k
+
+* Jalur 2: follower dengan arus bias 333 uA (desain)
+RSB  sb gb 20k
+MB   vdd gb sb_out 0 NMOS_STD W=166.7u L=1u
+IBB  sb_out 0 333.3u
+CCB  sb_out lb 100u
+RLB  lb 0 5k
+
+* Jalur 3: follower SAMA, tetapi arus bias hanya 100 uA (terlalu hemat)
+RSC  sb gc 20k
+MC   vdd gc sc_out 0 NMOS_STD W=166.7u L=1u
+IBC  sc_out 0 100u
+CCC  sc_out lc 100u
+RLC  lc 0 5k
+
+.control
+set wr_singlescale
+set wr_vecnames
+* jalankan 6 ms; ambil 2 periode terakhir (titik DC dihitung dulu oleh .op otomatis)
+tran 2u 6m 0 2u
+let v_direct=v(da)
+let v_f333=v(lb)
+let v_f100=v(lc)
+let i_m333=@mb[id]
+let i_m100=@mc[id]
+wrdata dc32_tran.csv v(sa) v_direct v_f333 v_f100
+meas tran direct_pp PP v(da)   from=4m to=6m
+meas tran f333_pp   PP v(lb)   from=4m to=6m
+meas tran f100_pp   PP v(lc)   from=4m to=6m
+meas tran f100_min  MIN v(lc)  from=4m to=6m
+meas tran f100_max  MAX v(lc)  from=4m to=6m
+.endc
+.end

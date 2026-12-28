@@ -1,0 +1,35 @@
+* ch3_cg.cir - Kontrak 3: sensor berorientasi arus, node sensor boleh bergerak maks 10 mV -> common-gate
+.title 3.9C Common-gate current receiver
+.include models_ch3.inc
+VDD  vdd 0 3.3
+VBG  vbg 0 1.4
+VBT  vbt 0 0.9
+* sensor arus: 10 uA puncak 1 kHz (+AC 1 A untuk analisis AC) dengan resistansi dalam 100k
+ISEN 0 src DC 0 AC 1 SIN(0 10u 1k)
+RSI  src 0 100k
+* arus bias DC untuk M1 ditarik oleh transistor sink MT
+MT   src vbt 0 0 NMOS_STD W=100u L=1u
+M1   out vbg src 0 NMOS_STD W=100u L=1u
+RD   vdd out 6.5k
+.control
+set wr_singlescale
+set wr_vecnames
+op
+echo "===== OP"
+print v(src) v(out) @m1[id] @m1[gm] @m1[gds] @mt[id] @mt[vds] @m1[vdsat]
+* --- transfer DC: arus sensor dinaikkan -> output naik? (polaritas)
+dc ISEN -40u 40u 0.5u
+wrdata ch3_cg_dc.csv v(src) v(out)
+* --- AC: impedansi node sensor & transimpedansi
+ac lin 1 1k 1k
+echo "===== AC (arus uji 1 A)"
+let znode=mag(v(src))
+let zt=real(v(out))
+print znode zt
+* --- transien 10 uA puncak
+tran 2u 3m
+wrdata ch3_cg_tran.csv v(src) v(out)
+meas tran node_pp PP v(src) from=1m to=3m
+meas tran out_pp  PP v(out) from=1m to=3m
+.endc
+.end

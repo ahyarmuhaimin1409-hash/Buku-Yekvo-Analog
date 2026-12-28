@@ -1,0 +1,19 @@
+* C18_Folded_cascode
+Vdd d 0 1.8
+V1 a 0 .9
+V2 b 0 .9
+Vb bias 0 .65
+Il d l 80u
+M1 l a t 0 n w=12.5u l=1u
+It t 0 100u
+Ir d r 80u
+M2 r b t 0 n w=12.5u l=1u
+M3 o bias l d p w=15u l=1u
+R1 o 0 30k
+M4 oo bias r d p w=15u l=1u
+R2 oo 0 30k
+.op
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.end

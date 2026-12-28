@@ -1,0 +1,12 @@
+* 09_f3c_degen
+VDD vdd 0 3.3
+VB b 0 0.95
+VSIG sen b SINE(0 20m 1k) AC 1
+RSEN sen g 20k
+M1 out g s 0 NMOS_STD W=50u L=1u
+RS s 0 470
+RD vdd out 15k
+.tran 0 3m 0 1u
+.model NMOS_STD NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model NMOS_DC31 NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.25641)
+.end

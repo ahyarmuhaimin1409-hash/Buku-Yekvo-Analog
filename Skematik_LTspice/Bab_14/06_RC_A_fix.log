@@ -1,0 +1,18 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Users\LENOVO\Downloads\Skematik_LTspice_Bab_00-16\Skematik_LTspice\Bab_14\06_RC_A_fix.net
+Start Time: Wed Dec 23 16:19:08 2026
+Options:reltol=1e-6 vntol=1e-9
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+reltol = 1e-06
+volttol = 1e-09
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.302 seconds.
+Total iterations: 50039
+
+Files loaded:
+C:\Users\LENOVO\Downloads\Skematik_LTspice_Bab_00-16\Skematik_LTspice\Bab_14\06_RC_A_fix.net
+

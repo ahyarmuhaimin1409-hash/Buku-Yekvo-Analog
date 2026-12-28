@@ -1,0 +1,38 @@
+* f3c_window.cir - Kegagalan 3C (perbaikan): cari jendela RS yang memenuhi gain >= 9 DAN THD <= 1,1 %
+.title 3C Repair: RS design window
+.include models_ch3.inc
+VDD  vdd 0 3.3
+VB   b 0 0.95
+VSIG sen b DC 0 AC 1 SIN(0 20m 1k)
+RSEN sen g 20k
+M1   out g s 0 NMOS_STD W=50u L=1u
+RS   s 0 470
+RD   vdd out 15k
+.control
+foreach k 0 1 2 3
+  if $k = 0
+    alter RS 390
+    alter VB 0.9416
+  end
+  if $k = 1
+    alter RS 470
+    alter VB 0.950
+  end
+  if $k = 2
+    alter RS 560
+    alter VB 0.9594
+  end
+  if $k = 3
+    alter RS 680
+    alter VB 0.972
+  end
+  echo "===== RS = $k"
+  op
+  print @rs[resistance] @m1[id]
+  ac lin 1 1k 1k
+  print mag(v(out))
+  tran 1u 6m
+  fourier 1k v(out)
+end
+.endc
+.end

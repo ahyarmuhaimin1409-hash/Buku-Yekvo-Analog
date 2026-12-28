@@ -1,0 +1,25 @@
+* ring3
+.options reltol=1e-6 vntol=1e-9
+Vdd d 0 1.8
+Vcontrol u 0 1.3
+.model mn nmos(level=1 kp=200u vto=.4 lambda=.025)
+.model mp pmos(level=1 kp=100u vto=-.4 lambda=.025)
+.ic v(a)=.901 v(b)=.9 v(c)=.9
+Mna a c 0 0 mn w=2u l=1u
+Mpa a c d d mp w=4u l=1u
+Ca a 0 179.5f
+Mnb b a 0 0 mn w=2u l=1u
+Mpb b a d d mp w=4u l=1u
+Cb b 0 179.5f
+Mnc c b 0 0 mn w=2u l=1u
+Mpc c b d d mp w=4u l=1u
+Cc c 0 179.5f
+
+.control
+set wr_singlescale
+set numdgt=10
+tran 10p 100n uic
+wrdata ring3.dat v(a) v(b) v(c)
+quit
+.endc
+.end

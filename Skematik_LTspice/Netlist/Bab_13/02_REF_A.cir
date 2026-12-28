@@ -1,0 +1,20 @@
+* 02_REF_A
+Vs d 0 pwl(0 0 10u 1.8) ac 1
+Bstart 0 q i=if((v(d)>1.1) & (v(q)<.4),0u,0)
+Bloop 0 q i=if((v(d)>1.05) & (v(q)>.25),10u,0)
+Cstate q 0 10p ic=0
+Rloss q 0 100k
+Bct ct 0 v=0.62
+Bpt pt 0 v=0.18
+Braw raw 0 v=if((v(q)>.25),v(ct)+v(pt)+.002*(v(d)-1.8),0)
+Rcore raw x 10k
+Cx x 0 10p
+Ebuf b 0 x 0 1
+Ro b out 10
+Co out 0 50p
+Iload out 0 20u
+Gb ib 0 out 0 12.5u
+Rib ib 0 1k
+.tran 20n 25u uic
+.options reltol=1e-6 vntol=1e-9
+.end

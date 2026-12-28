@@ -1,0 +1,48 @@
+Note: vin: dc value used for op instead of transient time=0 value.
+Note: vin: dc value used for op instead of transient time=0 value.
+Note: vin: dc value used for op instead of transient time=0 value.
+Note: vin: dc value used for op instead of transient time=0 value.
+Note: vin: dc value used for op instead of transient time=0 value.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * rs0
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 201
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 21
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 961
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 151
+
+No. of Data Rows : 1
+Here are the vectors currently active:
+
+Title: * rs0
+Name: noise2 (Noise Spectral Density Curves)
+Date: Mon Dec 21 11:48:27  2026
+
+    frequency           : frequency, real, 151 long, grid = xlog [default scale]
+    inoise_spectrum     : voltage-density, real, 151 long
+    onoise_spectrum     : voltage-density, real, 151 long
+ngspice-44.2 done

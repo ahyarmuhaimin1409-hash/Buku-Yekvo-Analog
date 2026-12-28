@@ -1,0 +1,24 @@
+* temp_v2.cir - backbone v2 pada -40, 27, 125 derajat C
+.title 2.11 Backbone v2 - temperature check
+.param RSV=5.24k
+.include models.inc
+VDD vdd 0 3.3
+.include backbone_core.inc
+.include startup.inc
+.include bank_remoteA_current.inc
+.include loads.inc
+.nodeset v(vbn)=0.9 v(vbp)=2.4
+.control
+foreach t -40 27 125
+  option temp=$t
+  op
+  echo "=== TEMP = $t C"
+  let iref=i(VM1)
+  let ia=i(VMA)
+  let ib=i(VMB)
+  let ic=i(VMC)
+  let ratio_c=ic/iref
+  print v(vbn) iref ia ib ic ratio_c
+end
+.endc
+.end

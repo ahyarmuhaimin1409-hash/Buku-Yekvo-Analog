@@ -1,0 +1,14 @@
+* C17_Tahap_cascode
+Vdd d 0 1.8
+Vin g 0 0.65 ac 1
+Vb b 0 .95
+Rd d o 9k
+M2 o b x 0 n w=25u l=1u
+M1 x g s 0 n w=25u l=1u
+Rs s 0 0.01
+Co o 0 1p
+.ac dec 30 10 100meg
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.end

@@ -1,0 +1,9 @@
+* 02_cascode
+VIN in 0 0.65
+VCAS cas 0 0.95
+VOUT out 0 DC 0.95 AC 1
+MCAS out cas x 0 NMOD W=2u L=1u
+MLOW x in 0 0 NMOD W=2u L=1u
+.dc VOUT 0 1.8 .005
+.model NMOD NMOS (LEVEL=1 VTO=0.45 KP=1.2m LAMBDA=0.12)
+.end

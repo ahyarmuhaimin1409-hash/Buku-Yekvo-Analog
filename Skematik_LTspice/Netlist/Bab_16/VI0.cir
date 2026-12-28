@@ -1,0 +1,7 @@
+* VI0
+Vv v 0 SINE(0 1 50)
+Vi i 0 SINE(0 1 50 0 0 -60.0)
+Bp p 0 v=v(v)*v(i)
+.tran 2u 20m
+.options reltol=1e-6 vntol=1e-9
+.end

@@ -1,0 +1,11 @@
+* C26_Sakelar_CMOS
+Vdd d 0 1.8
+Vsrc a 0 .9
+Mn a d o 0 n w=5u l=1u
+Cs o 0 10p ic=0
+Mp a 0 o d p w=10u l=1u
+.tran .1n 100n uic
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.end

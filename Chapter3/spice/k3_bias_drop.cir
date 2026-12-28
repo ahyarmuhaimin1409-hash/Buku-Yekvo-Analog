@@ -1,0 +1,27 @@
+* k3_bias_drop.cir - Kontrak 3, kegagalan relevan: arus bias CG turun (gm turun), node sensor bergerak > 10 mV?
+.title Contract 3 failure: CG bias current drops
+.include models_ch3.inc
+VDD  vdd 0 3.3
+VBG  vbg 0 1.4
+VBT  vbt 0 0.9
+ISEN 0 src DC 0 AC 1 SIN(0 10u 1k)
+RSI  src 0 100k
+MT   src vbt 0 0 NMOS_STD W=100u L=1u
+M1   out vbg src 0 NMOS_STD W=100u L=1u
+RD   vdd out 6.5k
+.control
+* VBT 0.9 = desain (~200 uA), 0.8 = arus 1/4 (gm separuh), 0.77 = arus ~1/8 (bias melorot)
+foreach v 0.9 0.8 0.77
+  alter VBT $v
+  echo "===== VBT = $v"
+  op
+  print @m1[id] @m1[gm] v(src) v(out)
+  ac lin 1 1k 1k
+  print mag(v(src)) real(v(out))
+  tran 2u 3m
+  meas tran node_pk MAX v(src) from=1m to=3m
+  meas tran node_mn MIN v(src) from=1m to=3m
+  meas tran out_pp PP v(out) from=1m to=3m
+end
+.endc
+.end

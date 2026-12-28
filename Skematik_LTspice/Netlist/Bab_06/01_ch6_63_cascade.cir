@@ -1,0 +1,9 @@
+* 01_ch6_63_cascade
+Vin in 0 dc 1m
+E1 a 0 in 0 4
+Rout1 a b 20k
+Rin2 b 0 100k
+E2 out 0 b 0 5
+Rl out 0 1meg
+.op
+.end

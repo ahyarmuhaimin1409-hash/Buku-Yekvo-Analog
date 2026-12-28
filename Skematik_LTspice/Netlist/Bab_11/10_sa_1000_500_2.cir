@@ -1,0 +1,32 @@
+* 10_sa_1000_500_2
+Vdd dd 0 1.8
+Vclk ck 0 pulse(0 1.8 10n .2n .2n 300n 600n)
+Mtail t ck 0 0 N w=12u l=1u
+Vp p 0 1.0005
+Rp p gp 5k
+Cp gp 0 2p
+Ckp x gp 2f
+M7 a ck dd dd P w=6u l=1u
+M5 a b dd dd P w=8u l=1u
+M3 a b x 0 N w=4u l=1u
+M1 x gp t 0 Np w=10u l=1u
+M8 b ck dd dd P w=6u l=1u
+M6 b a dd dd P w=8u l=1u
+M4 b a y 0 N w=4u l=1u
+M2 y gn t 0 N w=10u l=1u
+Vn n 0 0.9995
+Rn n gn 5k
+Cn gn 0 2p
+Ckn y gn 2f
+M9 x ck dd dd P w=6u l=1u
+Cx x 0 50f
+Ca a 0 500f
+M10 y ck dd dd P w=6u l=1u
+Cy y 0 50f
+Cb b 0 500f
+.tran 0 271n 0 .1n
+.model N nmos level=1 vto=.45 kp=100u lambda=.02
+.model Np nmos level=1 vto=0.4505 kp=100u lambda=.02
+.model P pmos level=1 vto=-.45 kp=50u lambda=.02
+.options reltol=1e-7 abstol=1e-13
+.end

@@ -1,0 +1,48 @@
+afe_pulih
+* AFE diferensial 2 tahap, buffer terisolasi dan uji langkah terpisah
+.option scale=1u reltol=1e-6
+.include ../Chapter6/Revisi/sky/nom.inc
+.include ../Chapter6/Revisi/sky/tt.spice
+.temp 27
+Vdd dd 0 1.8
+Vcm cm 0 .9
+Vd d 0 pulse(-20m 20m 1u 1n 1n 4u 8u)
+Ep p cm d 0 .5
+En n cm d 0 -.5
+Rsp p gp 1k
+Rsn n gn 1k
+Rbp gp cm 2000000.0
+Rbn gn cm 2000000.0
+I1 dd ref1 90u
+Xref1 ref1 ref1 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xt1 t1 ref1 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xm1a an gp sa1 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Xm1b ap gn sb1 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Ra1 sa1 t1 3100
+Rb1 sb1 t1 3100
+Rp1 dd ap 21200
+Rn1 dd an 21200
+I2 dd ref2 90u
+Xref2 ref2 ref2 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xt2 t2 ref2 0 0 sky130_fd_pr__nfet_01v8 w=100 l=1
+Xm2a on ap sa2 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Xm2b op an sb2 0 sky130_fd_pr__nfet_01v8 w=36 l=1
+Ra2 sa2 t2 2250
+Rb2 sb2 t2 2250
+Rp2 dd op 21200
+Rn2 dd on 21200
+
+Epbuf bp 0 op 0 1
+Enbuf bn 0 on 0 1
+Rp bp sp 1500
+Rn bn sn 1500
+Csp sp 0 5p
+Csn sn 0 5p
+.options reltol=1e-7 abstol=1e-13
+.control
+set wr_singlescale
+set numdgt=12
+tran .1n 1.6u .99u
+wrdata afe_pulih.dat v(op,on) v(sp,sn) v(sp) v(sn)
+.endc
+.end

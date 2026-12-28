@@ -1,0 +1,21 @@
+
+Note: No compatibility mode selected!
+
+Warning: Unusual leading characters like ')' or others out of '= [] ? () & % $"!:,\f'
+    in netlist or included files, will be replaced with '*'.
+    check line  )
+    line no. 27 from file dc_operating_29.cir!
+
+
+Circuit: Section 2.9 - DC Operating Point
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v_bias = 8.982975e-01
+v_out = 1.283437e+00
+i_ref = 2.001419e-05
+i_out = 2.016563e-05
+Note: Simulation executed from .control section 

@@ -1,0 +1,59 @@
+* Chapter 4.4 - Asymmetric Loaded Differential Pair
+
+* Supply voltage
+VDD vdd 0 DC 5
+
+* Input voltage
+VCM cm 0 DC 2
+VDIFF vd 0 DC 0
+
+* Differential input generation
+EPLUS inp cm vd 0 0.5
+EMINUS inn cm vd 0 -0.5
+
+* Drain resistors
+RD1 vdd outp 10k
+RD2 vdd outn 10k
+
+* NMOS differential pair
+M1 outp inp tail 0 NM W=10u L=1u
+M2 outn inn tail 0 NM W=10u L=1u
+
+* Ideal tail current source
+ITAIL tail 0 DC 100u
+
+* Asymmetric output loading
+RL1 vdd outp 10k
+RL2 vdd outn 20k
+
+* MOSFET model
+.model NM NMOS (LEVEL=1 VTO=0.8 KP=100u LAMBDA=0.02)
+
+.control
+
+* Operating point
+op
+print v(inp) v(inn) v(tail)
+print v(outp) v(outn)
+print @m1[id] @m2[id]
+print @m1[vds] @m2[vds]
+print @m1[vgs] @m2[vgs]
+print @m1[gm] @m2[gm]
+
+* Output imbalance
+let vod_offset = v(outp)-v(outn)
+print vod_offset
+
+* Differential DC sweep
+dc VDIFF -20m 20m 0.1m
+
+let vod = v(outp)-v(outn)
+
+set wr_vecnames
+set wr_singlescale
+
+wrdata results/data/asymmetric_load.csv v(inp) v(inn) v(outp) v(outn) vod
+
+quit
+.endc
+.end

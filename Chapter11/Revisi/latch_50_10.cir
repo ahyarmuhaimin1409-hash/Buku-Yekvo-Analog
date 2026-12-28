@@ -1,0 +1,17 @@
+Regenerasi dua inverter silang, beda awal dipaksakan
+.model N nmos level=1 vto=.45 kp=100u
+.model P pmos level=1 vto=-.45 kp=50u
+Vdd dd 0 1.8
+M1 a b 0 0 N W=2u L=1u
+M2 b a 0 0 N W=2u L=1u
+M3 a b dd dd P W=4u L=1u
+M4 b a dd dd P W=4u L=1u
+Ca a 0 50f ic=0.900005
+Cb b 0 50f ic=0.899995
+.options reltol=1e-7
+.control
+tran .1n 500n uic
+wrdata latch_50_10.dat v(a,b)
+quit
+.endc
+.end

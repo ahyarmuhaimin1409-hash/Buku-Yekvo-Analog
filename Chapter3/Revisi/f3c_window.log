@@ -1,0 +1,211 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: 3C Repair: RS design window
+
+===== RS = 0
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 3.900000e+02
+@m1[id] = 1.043321e-04
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 1.084797e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                       0.9416
+sen                                     0.9416
+g                                       0.9416
+out                                    1.73502
+s                                    0.0406895
+vsig#branch                        6.77626e-21
+vb#branch                          6.77626e-21
+vdd#branch                        -0.000104332
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 1.1296 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.73257     0           0           0          
+ 1       1000        0.21686     -180        1           0          
+ 2       2000        0.00244943  90          0.011295    270        
+ 3       3000        3.29889e-05 -180        0.000152121 5.5878e-06 
+ 4       4000        4.20585e-07 -90         1.93944e-06 90         
+ 5       5000        5.88426e-09 0.00050958  2.7134e-08  180.001    
+ 6       6000        8.54605e-11 90.0014     3.94082e-10 270.001    
+ 7       7000        1.29556e-12 177.08      5.9742e-12  357.08     
+ 8       8000        1.42281e-13 -11.79      6.56097e-13 168.21     
+ 9       9000        5.61779e-14 -95.025     2.59052e-13 84.9746    
+
+===== RS = 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 4.700000e+02
+@m1[id] = 1.043576e-04
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 1.025376e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                         0.95
+sen                                       0.95
+g                                         0.95
+out                                    1.73464
+s                                    0.0490481
+vsig#branch                                  0
+vb#branch                                    0
+vdd#branch                        -0.000104358
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 1.0086 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.73257     0           0           0          
+ 1       1000        0.204988    -180        1           0          
+ 2       2000        0.00206731  90          0.010085    270        
+ 3       3000        2.87657e-05 -180        0.000140328 5.57721e-06
+ 4       4000        3.97949e-07 -90         1.94133e-06 90         
+ 5       5000        6.09259e-09 0.00022103  2.97217e-08 180        
+ 6       6000        9.8105e-11  90.035      4.78589e-10 270.035    
+ 7       7000        1.6887e-12  175.554     8.23803e-12 355.554    
+ 8       8000        1.23878e-13 -97.55      6.04317e-13 82.4503    
+ 9       9000        1.73065e-14 30.2628     8.4427e-14  210.263    
+
+===== RS = 2
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 5.600000e+02
+@m1[id] = 1.043508e-04
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 9.657618e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                       0.9594
+sen                                     0.9594
+g                                       0.9594
+out                                    1.73474
+s                                    0.0584365
+vsig#branch                                  0
+vb#branch                                    0
+vdd#branch                        -0.000104351
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 0.894537 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.73301     0           0           0          
+ 1       1000        0.193078    -180        1           0          
+ 2       2000        0.00172698  90          0.00894446  270        
+ 3       3000        2.45673e-05 -180        0.00012724  5.42328e-06
+ 4       4000        3.60353e-07 -90         1.86636e-06 90         
+ 5       5000        5.87419e-09 0.000119746 3.04239e-08 180        
+ 6       6000        1.01279e-10 90.0665     5.24549e-10 270.066    
+ 7       7000        1.84507e-12 178.941     9.55611e-12 358.941    
+ 8       8000        1.6428e-13  -75.526     8.50847e-13 104.474    
+ 9       9000        5.01146e-14 -140.59     2.59556e-13 39.4111    
+
+===== RS = 3
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+@rs[resistance] = 6.800000e+02
+@m1[id] = 1.043828e-04
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+mag(v(out)) = 8.963779e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        3.3
+b                                        0.972
+sen                                      0.972
+g                                        0.972
+out                                    1.73426
+s                                    0.0709803
+vsig#branch                        6.77626e-21
+vb#branch                          6.77626e-21
+vdd#branch                        -0.000104383
+
+
+No. of Data Rows : 6008
+Fourier analysis for v(out):
+  No. Harmonics: 10, THD: 0.769897 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           1.73288     0           0           0          
+ 1       1000        0.179215    -180        1           0          
+ 2       2000        0.00137963  90          0.00769817  270        
+ 3       3000        1.98854e-05 -180        0.000110958 5.79659e-06
+ 4       4000        3.05051e-07 -90         1.70215e-06 90         
+ 5       5000        5.21382e-09 0.000150164 2.90925e-08 180        
+ 6       6000        9.44183e-11 89.9587     5.26843e-10 269.959    
+ 7       7000        2.08583e-12 178.978     1.16387e-11 358.978    
+ 8       8000        1.98067e-13 88.4305     1.10519e-12 268.43     
+ 9       9000        1.73527e-13 32.6516     9.68262e-13 212.652    
+
+Note: Simulation executed from .control section 

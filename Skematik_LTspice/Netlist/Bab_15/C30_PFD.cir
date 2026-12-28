@@ -1,0 +1,8 @@
+* C30_PFD
+Vref ref 0 PULSE(0 1 10n 1p 1p 50n 100n)
+Vfb fb 0 PULSE(0 1 {10n+dt} 1p 1p 50n 100n)
+Bup up 0 V=if(V(ref)>.5,if(V(fb)>.5,0,1),0)
+Bdown down 0 V=if(V(fb)>.5,if(V(ref)>.5,0,1),0)
+.tran 0 40n 0 20p
+.param dt=2n
+.end

@@ -1,0 +1,13 @@
+ID,Hasil,Batas
+01,DSP.csv memuat hasil nominal bersama variasi arus dan harmonik.,Konfirmasi rentang sensor dan kalibrasi alat.
+02,Vektor fase 60° dan 120° menguji tanda daya aktif pada dua arah.,Periksa urutan kanal dan polaritas sensor fisik.
+03,"17 dari 36 kondisi gain, offset dan suhu memenuhi ±0,2%.",Karakterisasi offset di arus minimum. Model belum dikalibrasi.
+04,"Pada 50 Hz, pasangan 1,9 dan 2,1 kHz memberi −0,870% akibat fase.","Pasangan 1,99 dan 2,01 kHz memberi −0,087%. Uji lintas suhu."
+05,"Derau awal 0,712 µV melampaui 0,2 µV. Satu dari empat kandidat hitung lolos.",Ukur derau penguat depan dan periksa saturasi.
+06,"Pada 99 kHz, dua filter 1,9 dan 2,1 kHz memberi redaman 103,01 dan 100,40 dB.",Target 60 dB terpenuhi di satu frekuensi. Perlu sapuan alias penuh.
+07,Gangguan catu • sampel salah yang diterima turun dari 18 ke 0 dalam empat skenario.,Uji ambang BOR dan VREF pada kondisi beban nyata.
+08,Gangguan clock • sampel salah yang diterima turun dari 11 ke 0 dalam empat skenario.,"Uji clock independen, kehilangan pulsa dan transisi pemulihan."
+09,"Pada amplitudo 0,8 V dan ambang 0,4 V, 160 ns terdeteksi pada 60 dari 100 fase.",Gunakan penahan kejadian untuk pulsa pendek. Ukur alarm palsu.
+10,"Dari 24 kondisi logika, hanya satu mengaktifkan valid.","Uji urutan muat, reset dan pemeriksaan pada register sebenarnya."
+11,"54 dari 81 variasi RC dan suhu memenuhi alokasi fase 0,15%.","Perlu variasi catu, data proses, mismatch dan PEX riil."
+12,"Pada 5 kΩ, 30 pF dan 100 fC, residu 1,277 mV setelah 1 µs.",Tunda valid hingga 2 µs dalam contoh ini. Ukur sakelar fisik.

@@ -1,0 +1,25 @@
+* Ch6 6.3 - cascade loading, model perilaku (VCVS), belum transistor
+* Stage 1: Av1,oc = 4, Rout1 = 20k.  Stage 2: Rin2 = 100k, Av2 = 5.
+* Prediksi di dokumen:
+*   Rout1 = 20k , Rin2 = 100k : Av_total = 16.667 V/V  (error -16.67 %)
+*   Rout1 = 500 , Rin2 = 1meg : Av_total = 19.990 V/V  (error -0.05 %)
+* Jalankan: ngspice -b -o cascade_log.txt ch6_63_cascade.cir
+
+Vin  in 0 dc 1m
+E1   a 0 in 0 4
+Rout1 a b 20k
+Rin2 b 0 100k
+E2   out 0 b 0 5
+Rl   out 0 1meg
+
+.control
+op
+echo "kasus awal: Rout1=20k, Rin2=100k (prediksi 16.667)"
+print v(out)/v(in)
+alter Rout1 = 500
+alter Rin2 = 1meg
+op
+echo "repair: Rout1=500, Rin2=1meg (prediksi 19.990)"
+print v(out)/v(in)
+.endc
+.end

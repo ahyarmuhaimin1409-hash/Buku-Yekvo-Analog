@@ -1,0 +1,58 @@
+Note: vin: dc value used for op instead of transient time=0 value.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * atran
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+d                                          1.8
+m                                      1.29988
+fb                                    0.886522
+s                                     0.386782
+x                                     0.801771
+u                                     0.886525
+bn                                         0.5
+o                                     0.213285
+bp                                         1.3
+cm                                         0.9
+in                                           0
+ref                                        0.2
+sp                                         0.9
+sn                                         0.9
+p                                     0.899987
+n1                                    0.899987
+bp1                                   0.899987
+bn1                                   0.899987
+v                                     0.886522
+pad                                   0.213285
+hold                                       0.2
+clk                                          0
+pre                                        0.2
+inv                                          1
+einv_int1                                    1
+beinv#branch                                 0
+einv#branch                                  0
+efb#branch                                   0
+en#branch                         -1.34647e-06
+ep#branch                         -1.34613e-06
+vpre#branch                        1.32852e-14
+vclk#branch                                  0
+vp0#branch                         1.34613e-06
+vin#branch                                   0
+vcm#branch                         -2.6926e-06
+vbp#branch                                   0
+vbn#branch                                   0
+vdd#branch                        -0.000247212
+
+
+No. of Data Rows : 11318
+ngspice-44.2 done

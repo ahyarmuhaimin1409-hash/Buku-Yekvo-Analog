@@ -1,0 +1,17 @@
+* 03_device_mismatch
+VDD vdd 0 DC 5
+VCM cm 0 DC 2
+VDIFF vd 0 DC 0
+EPLUS inp cm vd 0 0.5
+EMINUS inn cm vd 0 -0.5
+RD1 vdd outp 10k
+VS1 outp d1 DC 0
+M1 d1 inp tail 0 NM1 W=10u L=1u
+ITAIL tail 0 DC 100u
+RD2 vdd outn 10k
+VS2 outn d2 DC 0
+M2 d2 inn tail 0 NM2 W=10u L=1u
+.dc VDIFF -20m 20m .1m
+.model NM1 NMOS (LEVEL=1 VTO=0.8 KP=100u LAMBDA=0.02)
+.model NM2 NMOS (LEVEL=1 VTO=0.81 KP=100u LAMBDA=0.02)
+.end

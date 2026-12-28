@@ -1,0 +1,16 @@
+* C09
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+Vg g 0 .95
+M1 d g o 0 n w=50u l=1u
+Iin o 0 200u ac 1
+.control
+set wr_singlescale
+set numdgt=10
+ac dec 30 10 100meg
+wrdata C09.dat v(o)
+quit
+.endc
+.end

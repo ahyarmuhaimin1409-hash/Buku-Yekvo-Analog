@@ -1,0 +1,8 @@
+* 07_Uji_Rout
+Vdrv drv 0 PULSE(0 1.2 10n 1p 1p 1u 2u)
+Rout drv a 3k
+Ron a s 1k
+Csamp s 0 5p
+.tran 0 300n 0 50p
+.options reltol=1e-6 vntol=1n abstol=1e-15
+.end

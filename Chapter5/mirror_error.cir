@@ -1,0 +1,8 @@
+* Bab 5 - Controlled PMOS mirror-drain voltage and geometry tests
+VDD vdd 0 1.8
+VREF ref 0 1.15
+VOUT out 0 1.15
+MREF ref ref vdd vdd PMOD W=5u L=1u
+MOUT out ref vdd vdd PMOD W=5u L=1u
+.model PMOD PMOS (LEVEL=1 VTO=-0.45 KP=0.48m LAMBDA=0.12)
+.end

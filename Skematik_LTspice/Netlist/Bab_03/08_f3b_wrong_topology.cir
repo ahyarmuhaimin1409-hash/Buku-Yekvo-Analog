@@ -1,0 +1,14 @@
+* 08_f3b_wrong_topology
+VDD vdd 0 3.3
+VBG vbg 0 1.4
+VBT vbt 0 0.9
+VSEN sen 0 SINE(0 20m 1k) AC 1
+RSEN sen term 20k
+CC term src 100u
+MT src vbt 0 0 NMOS_STD W=100u L=1u
+M1 out vbg src 0 NMOS_STD W=100u L=1u
+RD vdd out 6.5k
+.ac dec 80 10 100Meg
+.model NMOS_STD NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model NMOS_DC31 NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.25641)
+.end

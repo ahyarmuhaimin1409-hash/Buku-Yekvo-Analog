@@ -1,0 +1,9 @@
+* 01_Cermin
+VDD vdd 0 3.3
+RREF vdd bias 120k
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+RLOAD vdd out 100k
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+.op
+.model NMOS_MODEL NMOS ( LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02 )
+.end

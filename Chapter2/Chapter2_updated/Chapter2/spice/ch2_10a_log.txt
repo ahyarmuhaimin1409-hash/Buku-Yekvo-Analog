@@ -1,0 +1,17 @@
+
+Note: No compatibility mode selected!
+
+Warning: Unusual leading characters like ')' or others out of '= [] ? () & % $"!:,\f'
+    in netlist or included files, will be replaced with '*'.
+    check line  )
+    line no. 27 from file ch2_10a_compliance_fault.cir!
+
+
+Circuit: CH2.10A - NMOS Current Sink Compliance Sweep
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 331
+Note: Simulation executed from .control section 

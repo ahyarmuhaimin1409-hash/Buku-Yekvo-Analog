@@ -1,0 +1,27 @@
+* P049
+.options reltol=1e-6 vntol=1e-9
+Vs d 0 dc 1.8 ac 1 pwl(0 0 100u 1.8)
+Cstate q 0 10p ic=0
+Rloss q 0 100k
+Bloop 0 q i=(v(d)>1.05 && v(q)>.25) ? 9.0u : 0
+Bstart 0 q i=(v(d)>1.1 && v(q)<.4) ? 5.4u : 0
+Bct ct 0 v=0.6197
+Bpt pt 0 v=0.18
+Braw raw 0 v=(v(q)>.25) ? v(ct)+v(pt)+.002*(v(d)-1.8) : 0
+Rcore raw x 10k
+Cx x 0 10p
+Ebuf b 0 x 0 1
+Ro b out 10
+Co out 0 50p
+Iload out 0 0u
+Gb ib 0 out 0 12.5u
+Rib ib 0 1k
+.control
+set wr_singlescale
+set numdgt=10
+tran 20n 115u uic
+wrdata P049.dat v(d) v(q) v(x) v(out) v(ib)
+
+quit
+.endc
+.end

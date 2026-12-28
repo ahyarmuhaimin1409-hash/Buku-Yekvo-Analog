@@ -1,0 +1,14 @@
+=== DC backbone v1 (dc_op) ===
+IREF 20.03 | IA 20.32 | IB 40.64 | IC 101.60 uA | Itot 203.8 uA
+=== DC backbone v2 (dc_op_v2) ===
+IA 20.14 | IB 40.64 | IC 101.60 uA | Itot 208.6 uA | P 0.688 mW
+=== 2A compliance ===
+FAULT  : VO 0.149 V, IC 92.67 uA
+REPAIR : VO 1.624 V, IC 101.60 uA
+=== 2B bias port (IL = 0.2 uA) ===
+voltage : geser lokal 22.94 mV, IA 16.00 uA, IB 39.48 uA
+current : geser lokal 4.07 mV, IA 19.35 uA, IB 40.63 uA
+=== 2C startup (masuk +-5%) ===
+startup_removed : IREF TIDAK PERNAH, IC TIDAK PERNAH
+startup_ok      : IREF 0.905 us, IC 0.905 us
+startup_v2      : IREF 0.905 us, IC 0.905 us

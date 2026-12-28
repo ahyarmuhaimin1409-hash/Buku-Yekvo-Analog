@@ -1,0 +1,13 @@
+* 16_k3_bias_drop_uji
+VDD vdd 0 3.3
+VBG vbg 0 1.4
+VBT vbt 0 .77
+ISEN 0 src SINE(0 10u 1k) AC 1
+RSI src 0 100k
+MT src vbt 0 0 NMOS_STD W=100u L=1u
+M1 out vbg src 0 NMOS_STD W=100u L=1u
+RD vdd out 6.5k
+.tran 0 3m 0 1u
+.model NMOS_STD NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model NMOS_DC31 NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.25641)
+.end

@@ -1,0 +1,20 @@
+* 06_dc32_tran
+VDD vdd 0 3.3
+VSA sa 0 SINE(0 1 1k)
+VSB sb 0 SINE(2.0 1 1k)
+RSA sa da 20k
+RLA da 0 5k
+RSB sb gb 20k
+MB vdd gb sb_out 0 NMOS_STD W=166.7u L=1u
+IBB sb_out 0 333.3u
+CCB sb_out lb 100u
+RLB lb 0 5k
+RSC sb gc 20k
+MC vdd gc sc_out 0 NMOS_STD W=166.7u L=1u
+IBC sc_out 0 100u
+CCC sc_out lc 100u
+RLC lc 0 5k
+.tran 0 3m 0 1u
+.model NMOS_STD NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model NMOS_DC31 NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.25641)
+.end

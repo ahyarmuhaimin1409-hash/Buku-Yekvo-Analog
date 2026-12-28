@@ -1,0 +1,9 @@
+* C01_Bias_resistif
+Vdd d 0 1.8
+R1 d g 115k
+M1 g g 0 0 n w=2.5u l=1u
+.op
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.end

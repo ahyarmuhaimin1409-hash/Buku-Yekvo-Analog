@@ -1,0 +1,25 @@
+stdout Note: No compatibility mode selected!
+stdout Circuit: sa_100_500_0
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout dd                                         1.8
+stdout ck                                           0
+stdout p                                      1.00005
+stdout n                                      0.99995
+stdout gp                                     1.00005
+stdout gn                                     0.99995
+stdout x                                          1.8
+stdout y                                          1.8
+stdout t                                     0.549893
+stdout a                                          1.8
+stdout b                                          1.8
+stdout vn#branch                                    0
+stdout vp#branch                                    0
+stdout vclk#branch                                  0
+stdout vdd#branch                        -1.25397e-11
+ Reference value :  1.26633e-07
+stdout No. of Data Rows : 2836

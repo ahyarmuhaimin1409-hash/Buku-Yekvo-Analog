@@ -1,0 +1,30 @@
+
+Note: No compatibility mode selected!
+
+Warning: Unusual leading characters like ')' or others out of '= [] ? () & % $"!:,\f'
+    in netlist or included files, will be replaced with '*'.
+    check line  )
+    line no. 62 from file startup_28.cir!
+
+
+Circuit: Section 2.8 - Startup Transient Simulation
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                          0
+start                                        0
+bias                                         0
+out                                     -1e-09
+vstart#branch                                0
+vdd#branch                              -2e-14
+
+
+No. of Data Rows : 5020
+Note: Simulation executed from .control section 

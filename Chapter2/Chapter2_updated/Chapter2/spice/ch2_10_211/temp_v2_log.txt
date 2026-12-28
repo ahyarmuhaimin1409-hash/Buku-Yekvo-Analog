@@ -1,0 +1,43 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: 2.11 Backbone v2 - temperature check
+
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+=== TEMP = -40 C
+v(vbn) = 9.008367e-01
+iref = 1.369813e-05
+ia = 1.394334e-05
+ib = 2.806446e-05
+ic = 7.016116e-05
+ratio_c = 5.121953e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+=== TEMP = 27 C
+v(vbn) = 8.984013e-01
+iref = 2.003387e-05
+ia = 2.013541e-05
+ib = 4.063902e-05
+ic = 1.015975e-04
+ratio_c = 5.071288e+00
+Doing analysis at TEMP = 125.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+=== TEMP = 125 C
+v(vbn) = 9.045086e-01
+iref = 3.061892e-05
+ia = 3.012725e-05
+ib = 6.108730e-05
+ic = 1.527169e-04
+ratio_c = 4.987664e+00
+Note: Simulation executed from .control section 

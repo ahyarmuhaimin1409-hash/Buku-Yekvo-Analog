@@ -1,0 +1,17 @@
+* 02_ch3_sf
+VDD vdd 0 3.3
+VSEN sen 0 SINE(0.95 20m 1k) AC 1
+RSEN sen g 20k
+RD vdd out 15k
+M1 out g s 0 NMOS_STD W=50u L=1u
+RS s 0 470
+VBT vbt 0 0.9
+M2 vdd out fo 0 NMOS_STD W=150u L=1u
+MT fo vbt 0 0 NMOS_STD W=150u L=1u
+CC fo ld 100u
+RL ld 0 5k
+ITO 0 fo DC 0 AC 0
+.ac dec 80 10 100Meg
+.model NMOS_STD NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model NMOS_DC31 NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.25641)
+.end

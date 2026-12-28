@@ -1,0 +1,72 @@
+grid50
+V5 rail 0 5
+Vcm cm 0 dc 2 ac 0
+Vd vd 0 dc 0 ac 1
+Ep p cm vd 0 .5
+En n cm vd 0 -.5
+R1 rail a 10k
+R2 rail b 10000
+Vs1 a d1 0
+Vs2 b d2 0
+Mx d1 p t 0 nx w=10u l=1u
+My d2 n t 0 ny w=10u l=1u
+.model nx nmos level=1 vto=.8 kp=100u lambda=.02
+.model ny nmos level=1 vto=0.8 kp=100u lambda=.02
+VDD vdd 0 3.3
+.param RSV=5.24k
+* Educational Level-1 models (same as Chapter 2.8/2.9)
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model PMOS_MODEL PMOS (LEVEL=1 VTO=-0.7 KP=50u LAMBDA=0.02)
+
+* ---------- Self-biased beta-multiplier reference (IREF ~ 20 uA) ----------
+* M1: diode NMOS W/L=10 (master, sets VBN). M2: K=4x NMOS with RS in source.
+* M3/M4: PMOS mirror, M4 diode-connected (VBP).
+M1  vbn vbn 0   0   NMOS_MODEL W=10u L=1u
+M2  vbp vbn ns  0   NMOS_MODEL W=40u L=1u
+RS  ns  0   {RSV}
+M3  n3  vbp vdd vdd PMOS_MODEL W=20u L=1u
+M4  vbp vbp vdd vdd PMOS_MODEL W=20u L=1u
+* 0 V ammeter: measures IREF (current into master diode M1) at every sweep/time point
+VM1 n3  vbn 0
+* parasitic gate capacitance: VBP couples to VDD, VBN to GND (makes zero state realistic)
+CBP vbp vdd 1p
+CBN vbn 0   1p
+
+* ---------- Startup circuit ----------
+* MSP: very weak always-on PMOS pull-up of node X (~1-2 uA)
+* MSN: senses VBN; when bias is alive it pulls X low
+* MSU: when X is high (bias dead) it pulls VBP low -> PMOS mirror turns on
+MSP x   0   vdd vdd PMOS_MODEL W=1u  L=100u
+MSN x   vbn 0   0   NMOS_MODEL W=10u L=1u
+MSU vbp x   0   0   NMOS_MODEL W=2u  L=1u
+
+* ---------- Mirror bank v2 (REPAIRED): branch A fed by current-mode distribution ----------
+* MPD copies 1/4 of the PMOS mirror current (~5 uA) and sends it as a CURRENT down the long line;
+* MLOC (diode, W=2.5u -> same current density as M1) regenerates VBN locally next to the consumer.
+MPD  nline vbp vdd vdd PMOS_MODEL W=5u L=1u
+RDIST nline vloc 100k
+MLOC vloc vloc 0 0 NMOS_MODEL W=2.5u L=1u
+CLOC  vloc 0 2p
+MA  oa  vloc 0 0 NMOS_MODEL W=10u L=1u
+MB  ob  vbn  0 0 NMOS_MODEL W=20u L=1u
+MC  oc  vbn  0 0 NMOS_MODEL W=50u L=1u
+
+* ---------- Consumers: load resistor to VDD + 0V ammeter per branch ----------
+* sized so each node rests near 1.65 V (middle of the window)
+VMA vdd la 0
+RLA la  oa 82.5k
+VMB vdd lb 0
+RLB lb  ob 41.25k
+VMC vdd lc 0
+RLC lc  oc 16.5k
+
+.nodeset v(vbn)=.9 v(vbp)=2.4
+Mt t vbn 0 0 NMOS_MODEL w=50u l=1u
+.options reltol=1e-7 abstol=1e-13
+.control
+set wr_singlescale
+set numdgt=12
+dc Vd -.02 .02 .001 Vcm 1.55 2.45 .01
+wrdata grid50.dat v(cm) v(vd) v(t) i(Vs1) i(Vs2) v(a,b) v(vbn)
+.endc
+.end

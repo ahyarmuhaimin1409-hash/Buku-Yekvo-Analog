@@ -1,0 +1,9 @@
+* filter
+V1 in 0 ac 1
+R1 in a 1k
+C1 a 0 79.57747n
+R2 in b 1k
+C2 b 0 88.41941n
+.ac lin 20 50 1000
+.options reltol=1e-6 vntol=1e-9
+.end

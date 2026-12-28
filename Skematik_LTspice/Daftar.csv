@@ -1,0 +1,201 @@
+﻿Bab,File,Topik,Simulasi,Probe,Catatan,Sumber revisi,Titik ngspice
+0,Bab_00/01_RC.asc,Pengisian kapasitor,.tran 0 3u 0 1n,"V(in), V(out)",,Chapter0/CHAPTER_0_8/chapter_0_8_ngspice.cir,3012
+0,Bab_00/02_Beban.asc,Pengaruh impedansi sumber,.tran 0 60u 0 2n,"V(out1), V(out2)",,Chapter0/CHAPTER_0_12/chapter_0_12_ngspice.cir,30013
+0,Bab_00/03_Buffer.asc,Pemulihan dengan buffer,.tran 0 60u 0 2n,"V(out1), V(out2)",,Chapter0/CHAPTER_0_12/chapter_0_12_repair.cir,30015
+1,Bab_01/01_Gain_AC.asc,Penguat NMOS,.ac dec 80 10 100Meg,"V(in), V(out)",,Chapter1/Bab_1_12_Exit_Gate/bab1_11.cir,561
+1,Bab_01/02_Transien.asc,Penguat NMOS,.tran 0 100u 0 10n,"V(in), V(out)",,Chapter1/Bab_1_12_Exit_Gate/bab1_11.cir,10008
+1,Bab_01/03_Titik_kerja.asc,Penguat NMOS,.dc VIN .45 .75 .001,"V(in), V(out)",,Chapter1/Bab_1_12_Exit_Gate/bab1_11.cir,301
+1,Bab_01/04_Uji_VG.asc,Uji kepekaan NMOS,.tran 0 100u 0 10n,"V(in), V(out)",VG=0.58,Chapter1/Bab_1_10_Simulasi_SPICE/bab1_10.cir,10008
+1,Bab_01/05_Uji_AMP.asc,Uji kepekaan NMOS,.tran 0 100u 0 10n,"V(in), V(out)",AMP=60m,Chapter1/Bab_1_10_Simulasi_SPICE/bab1_10.cir,10077
+1,Bab_01/06_Uji_CLOAD.asc,Uji kepekaan NMOS,.ac dec 80 10 100Meg,"V(in), V(out)",CLOAD=20p,Chapter1/Bab_1_10_Simulasi_SPICE/bab1_10.cir,561
+2,Bab_02/01_Cermin.asc,Cermin arus NMOS,.op,"V(bias), V(out)",,Chapter2/Chapter2_updated/Chapter2/spice/dc_operating_29.cir,1
+2,Bab_02/02_Startup.asc,Bantuan startup,.tran 0 10u 0 2n,"V(start), V(bias), V(out)",,Chapter2/Chapter2_updated/Chapter2/spice/startup_28.cir,5020
+2,Bab_02/03_Bias.asc,Referensi beta-multiplier,.op,"V(vbn), V(vbp), V(oa)",,Chapter2/Chapter2_updated/Chapter2/spice/ch2_10_211/dc_op_v2.cir,1
+2,Bab_02/04_Bias_start.asc,Referensi beta-multiplier,.tran 0 50u 0 5n,"V(vbn), V(vbp), V(oa)",,Chapter2/Chapter2_updated/Chapter2/spice/ch2_10_211/startup_v2.cir,10014
+2,Bab_02/05_Tanpa_start.asc,Referensi beta-multiplier,.tran 0 50u 0 5n,"V(vbn), V(vbp), V(oa)",,Chapter2/Chapter2_updated/Chapter2/spice/ch2_10_211/startup_v2_removed.cir,10014
+3,Bab_03/01_ch3_cs.asc,ch3 cs,.ac dec 80 10 100Meg,V(out),,Chapter3/spice/ch3_cs.cir,561
+3,Bab_03/02_ch3_sf.asc,ch3 sf,.ac dec 80 10 100Meg,"V(out), V(ld)",,Chapter3/spice/ch3_sf.cir,561
+3,Bab_03/03_ch3_cg.asc,ch3 cg,.ac dec 80 10 100Meg,"V(src), V(out)",,Chapter3/spice/ch3_cg.cir,561
+3,Bab_03/04_dc31_cs.asc,dc31 cs,.ac dec 80 10 100Meg,V(out),Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/dc31_cs.cir,561
+3,Bab_03/05_dc32_buffer.asc,dc32 buffer,.ac dec 80 10 100Meg,"V(d1), V(ld)",Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/dc32_buffer.cir,561
+3,Bab_03/06_dc32_tran.asc,dc32 tran,.tran 0 3m 0 1u,"V(da), V(lb), V(lc)",Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/dc32_tran.cir,3008
+3,Bab_03/07_f3a_load.asc,f3a load,.ac dec 80 10 100Meg,V(out),Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/f3a_load.cir,561
+3,Bab_03/08_f3b_wrong_topology.asc,f3b wrong topology,.ac dec 80 10 100Meg,V(out),Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/f3b_wrong_topology.cir,561
+3,Bab_03/09_f3c_degen.asc,f3c degen,.tran 0 3m 0 1u,V(out),Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/f3c_degen.cir,3008
+3,Bab_03/10_f3c_naive_rd.asc,f3c naive rd,.tran 0 3m 0 1u,V(out),Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/f3c_naive_rd.cir,3008
+3,Bab_03/11_f3c_window.asc,f3c window,.tran 0 3m 0 1u,V(out),Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/f3c_window.cir,3008
+3,Bab_03/12_k3_bias_drop.asc,k3 bias drop,.ac dec 80 10 100Meg,V(out),Nilai awal rangkaian. Skrip alter ngspice tidak dijalankan.,Chapter3/spice/k3_bias_drop.cir,561
+3,Bab_03/13_f3a_load_uji.asc,f3a load,.ac dec 80 10 100Meg,V(out),RL = 5k,Chapter3/spice/f3a_load.cir,561
+3,Bab_03/14_f3c_degen_uji.asc,f3c degen,.tran 0 3m 0 1u,V(out),RS = 2.2k,Chapter3/spice/f3c_degen.cir,3008
+3,Bab_03/15_f3c_window_uji.asc,f3c window,.tran 0 3m 0 1u,V(out),RS = 560,Chapter3/spice/f3c_window.cir,3008
+3,Bab_03/16_k3_bias_drop_uji.asc,k3 bias drop,.tran 0 3m 0 1u,"V(src), V(out)",VBT = .77,Chapter3/spice/k3_bias_drop.cir,3008
+4,Bab_04/01_baseline.asc,baseline,.dc VDIFF -20m 20m .1m,"V(outp,outn), V(tail)",,Chapter4/CH4_5/netlists/baseline.cir,401
+4,Bab_04/02_tail_degradation.asc,tail degradation,.dc VCM 1.5 3 .001,"V(outp,outn), V(tail)",,Chapter4/CH4_5/netlists/tail_degradation.cir,1501
+4,Bab_04/03_device_mismatch.asc,device mismatch,.dc VDIFF -20m 20m .1m,"V(outp,outn), V(tail)",,Chapter4/CH4_5/netlists/device_mismatch.cir,401
+4,Bab_04/04_combined_failure.asc,combined failure,.dc VCM 1.5 3 .001,"V(outp,outn), V(tail)",,Chapter4/CH4_5/netlists/combined_failure.cir,1501
+4,Bab_04/05_icmr_sweep.asc,icmr sweep,.dc VCM 0 6 .001,"V(outp,outn), V(tail)",,Chapter4/CH4_6/netlists/icmr_sweep.cir,6000
+4,Bab_04/06_symmetric_load.asc,symmetric load,.dc VDIFF -20m 20m .1m,"V(outp,outn), V(tail)",,Chapter4/CH4_4/netlists/symmetric_load.cir,401
+4,Bab_04/07_asymmetric_load.asc,asymmetric load,.dc VDIFF -20m 20m .1m,"V(outp,outn), V(tail)",,Chapter4/CH4_4/netlists/asymmetric_load.cir,401
+4,Bab_04/08_lightly_loaded.asc,lightly loaded,.dc VDIFF -20m 20m .1m,"V(outp,outn), V(tail)",,Chapter4/CH4_4/netlists/lightly_loaded.cir,401
+4,Bab_04/09_load_asymmetry.asc,load asymmetry,.dc VDIFF -20m 20m .1m,"V(outp,outn), V(tail)",,Chapter4/CH4_5/netlists/load_asymmetry.cir,401
+4,Bab_04/10_grid50.asc,Bias Bab 2 dan pasangan diferensial,.dc Vd -20m 20m 1m Vcm 1.55 2.45 .01,"V(a,b), V(t)",W ekor 50u,Perbaikan/grid50.cir,3731
+4,Bab_04/11_grid49.asc,Bias Bab 2 dan pasangan diferensial,.dc Vd -20m 20m 1m Vcm 1.55 2.45 .01,"V(a,b), V(t)",W ekor 49.925u,Perbaikan/grid49.cir,3731
+4,Bab_04/12_ac10000_1.asc,Bias Bab 2 dan pasangan diferensial,.ac dec 10 10 10Meg,"V(a,b), V(t)",W ekor 49.925u,Perbaikan/ac10000_1.cir,61
+4,Bab_04/13_ac10000_0.asc,Bias Bab 2 dan pasangan diferensial,.ac dec 10 10 10Meg,"V(a,b), V(t)",W ekor 49.925u,Perbaikan/ac10000_0.cir,61
+4,Bab_04/14_ac10100_1.asc,Bias Bab 2 dan pasangan diferensial,.ac dec 10 10 10Meg,"V(a,b), V(t)",W ekor 49.925u,Perbaikan/ac10100_1.cir,61
+4,Bab_04/15_ac10100_0.asc,Bias Bab 2 dan pasangan diferensial,.ac dec 10 10 10Meg,"V(a,b), V(t)",W ekor 49.925u,Perbaikan/ac10100_0.cir,61
+4,Bab_04/16_A_fix.asc,Regresi A_fix,.dc Vcm 1.5 3 .001,"V(a,b), V(t)",,Perbaikan/A_fix.cir,1501
+4,Bab_04/17_B_fix.asc,Regresi B_fix,.dc Vd -20m 20m .1m,"V(a,b), V(t)",,Perbaikan/B_fix.cir,401
+5,Bab_05/01_mirror.asc,Penguat dan beban aktif,.ac dec 80 10 100Meg,V(out),,Chapter5/mirror.cir,561
+5,Bab_05/02_cascode.asc,Penguat dan beban aktif,.dc VOUT 0 1.8 .005,"V(x), I(VOUT)",,Chapter5/cascode.cir,361
+5,Bab_05/03_mirror_error.asc,Penguat dan beban aktif,.dc VOUT .5 1.6 .005,"I(VREF), I(VOUT)",,Chapter5/mirror_error.cir,221
+6,Bab_06/01_ch6_63_cascade.asc,Antarmuka AFE,.op,"V(b), V(out)",,Chapter6/ch6_63_cascade.cir,1
+6,Bab_06/02_ch6_6A_loading.asc,Antarmuka AFE,.op,V(x),,Chapter6/ch6_6A_loading.cir,1
+6,Bab_06/03_ch6_6C_acquisition.asc,Antarmuka AFE,.tran 0 300n 0 50p,V(s),,Chapter6/ch6_6C_acquisition.cir,6026
+6,Bab_06/04_AFE_nom.asc,AFE dua tahap - nom,.tran 0 1.6u 0 .1n,"V(op,on), V(sp,sn)",Model Level 1 pengganti SKY130. Nilai simulasi dapat berbeda.,Perbaikan/afe_nom.cir,16014
+6,Bab_06/05_AFE_rusak.asc,AFE dua tahap - rusak,.tran 0 1.6u 0 .1n,"V(op,on), V(sp,sn)",Model Level 1 pengganti SKY130. Nilai simulasi dapat berbeda.,Perbaikan/afe_rusak.cir,16014
+6,Bab_06/06_AFE_pulih.asc,AFE dua tahap - pulih,.tran 0 1.6u 0 .1n,"V(op,on), V(sp,sn)",Model Level 1 pengganti SKY130. Nilai simulasi dapat berbeda.,Perbaikan/afe_pulih.cir,16014
+6,Bab_06/07_Uji_Rout.asc,Akuisisi ADC,.tran 0 300n 0 50p,V(s),Rout = 3k,Chapter6/Revisi/ch6_6C_acquisition.cir,6023
+6,Bab_06/08_Uji_Csamp.asc,Akuisisi ADC,.tran 0 300n 0 50p,V(s),Csamp = 20p,Chapter6/Revisi/ch6_6C_acquisition.cir,6026
+7,Bab_07/01_Filter_N.asc,Respons frekuensi dan akuisisi,.ac dec 80 10 100Meg,"V(g), V(a), V(x), V(f), V(adc)",,Chapter7/simulasi/N.cir,561
+7,Bab_07/02_Filter_A.asc,Respons frekuensi dan akuisisi,.ac dec 80 10 100Meg,"V(g), V(a), V(x), V(f), V(adc)",,Chapter7/simulasi/A.cir,561
+7,Bab_07/03_Filter_B.asc,Respons frekuensi dan akuisisi,.ac dec 80 10 100Meg,"V(g), V(a), V(x), V(f), V(adc)",,Chapter7/simulasi/B.cir,561
+7,Bab_07/04_Filter_C.asc,Respons frekuensi dan akuisisi,.ac dec 80 10 100Meg,"V(g), V(a), V(x), V(f), V(adc)",,Chapter7/simulasi/C.cir,561
+7,Bab_07/05_Filter_A_fix.asc,Respons frekuensi dan akuisisi,.ac dec 80 10 100Meg,"V(g), V(a), V(x), V(f), V(adc)",,Chapter7/simulasi/A_fix.cir,561
+7,Bab_07/06_Filter_B_fix.asc,Respons frekuensi dan akuisisi,.ac dec 80 10 100Meg,"V(g), V(a), V(x), V(f), V(adc)",,Chapter7/simulasi/B_fix.cir,561
+7,Bab_07/07_Filter_C_fix.asc,Respons frekuensi dan akuisisi,.ac dec 80 10 100Meg,"V(g), V(a), V(x), V(f), V(adc)",,Chapter7/simulasi/C_fix.cir,561
+7,Bab_07/08_Transien.asc,Akuisisi dan settling,.tran 0 161u 0 5n,"V(adc), V(x), V(h)",,Chapter7/simulasi/N.cir,32253
+8,Bab_08/01_N_AC.asc,Umpan balik / N,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter8/simulasi/N.cir,901
+8,Bab_08/01_N_Tran.asc,Umpan balik / N,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter8/simulasi/N_t.cir,9717
+8,Bab_08/02_A_AC.asc,Umpan balik / A,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter8/simulasi/A.cir,901
+8,Bab_08/02_A_Tran.asc,Umpan balik / A,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter8/simulasi/A_t.cir,9708
+8,Bab_08/03_B_AC.asc,Umpan balik / B,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter8/simulasi/B.cir,901
+8,Bab_08/03_B_Tran.asc,Umpan balik / B,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter8/simulasi/B_t.cir,9644
+8,Bab_08/04_C_AC.asc,Umpan balik / C,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter8/simulasi/C.cir,901
+8,Bab_08/04_C_Tran.asc,Umpan balik / C,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter8/simulasi/C_t.cir,9699
+8,Bab_08/05_A_fix_AC.asc,Umpan balik / A_fix,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter8/simulasi/A_fix.cir,901
+8,Bab_08/05_A_fix_Tran.asc,Umpan balik / A_fix,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter8/simulasi/A_fix_t.cir,9717
+8,Bab_08/06_B_fix_AC.asc,Umpan balik / B_fix,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter8/simulasi/B_fix.cir,901
+8,Bab_08/06_B_fix_Tran.asc,Umpan balik / B_fix,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter8/simulasi/B_fix_t.cir,9717
+8,Bab_08/07_C_fix_AC.asc,Umpan balik / C_fix,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter8/simulasi/C_fix.cir,901
+8,Bab_08/07_C_fix_Tran.asc,Umpan balik / C_fix,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter8/simulasi/C_fix_t.cir,9717
+9,Bab_09/01_N_AC.asc,Op-amp dua tahap / N,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter9/simulasi/N.cir,901
+9,Bab_09/01_N_Tran.asc,Op-amp dua tahap / N,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter9/simulasi/N_t.cir,9699
+9,Bab_09/02_A_AC.asc,Op-amp dua tahap / A,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter9/simulasi/A.cir,901
+9,Bab_09/02_A_Tran.asc,Op-amp dua tahap / A,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter9/simulasi/A_t.cir,9688
+9,Bab_09/03_B_AC.asc,Op-amp dua tahap / B,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter9/simulasi/B.cir,901
+9,Bab_09/03_B_Tran.asc,Op-amp dua tahap / B,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter9/simulasi/B_t.cir,9914
+9,Bab_09/04_C_AC.asc,Op-amp dua tahap / C,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter9/simulasi/C.cir,901
+9,Bab_09/04_C_Tran.asc,Op-amp dua tahap / C,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter9/simulasi/C_t.cir,9643
+9,Bab_09/05_A_fix_AC.asc,Op-amp dua tahap / A_fix,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter9/simulasi/A_fix.cir,901
+9,Bab_09/05_A_fix_Tran.asc,Op-amp dua tahap / A_fix,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter9/simulasi/A_fix_t.cir,9699
+9,Bab_09/06_B_fix_AC.asc,Op-amp dua tahap / B_fix,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter9/simulasi/B_fix.cir,901
+9,Bab_09/06_B_fix_Tran.asc,Op-amp dua tahap / B_fix,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter9/simulasi/B_fix_t.cir,9699
+9,Bab_09/07_C_fix_AC.asc,Op-amp dua tahap / C_fix,.ac dec 100 1 1G,"V(ret), V(o)",,Chapter9/simulasi/C_fix.cir,901
+9,Bab_09/07_C_fix_Tran.asc,Op-amp dua tahap / C_fix,.tran 0 19u 0 2n,"V(o), V(x)",,Chapter9/simulasi/C_fix_t.cir,9699
+9,Bab_09/N_dc.asc,Sapuan DC,.dc Vin .2 1.7 .005,"V(o), V(x)",,Chapter9/simulasi/N_dc.cir,301
+9,Bab_09/N_sw.asc,Sapuan DC,.dc Vset .01 1.79 .005,"V(o), V(x)",,Chapter9/simulasi/N_sw.cir,357
+10,Bab_10/01_N_AC.asc,AFE dan ADC / N,.ac dec 100 1 1G,"V(o), V(hold)",,Chapter10/simulasi/N.cir,901
+10,Bab_10/01_N_Tran.asc,AFE dan ADC / N,.tran 0 22u 0 2n,"V(o), V(hold)",,Chapter10/simulasi/Ntran.cir,11296
+10,Bab_10/02_A_AC.asc,AFE dan ADC / A,.ac dec 100 1 1G,"V(o), V(hold)",,Chapter10/simulasi/A.cir,901
+10,Bab_10/02_A_Tran.asc,AFE dan ADC / A,.tran 0 22u 0 2n,"V(o), V(hold)",,Chapter10/simulasi/Atran.cir,11318
+10,Bab_10/03_B_AC.asc,AFE dan ADC / B,.ac dec 100 1 1G,"V(o), V(hold)",,Chapter10/simulasi/B.cir,901
+10,Bab_10/03_B_Tran.asc,AFE dan ADC / B,.tran 0 22u 0 2n,"V(o), V(hold)",,Chapter10/simulasi/Btran.cir,11342
+10,Bab_10/04_C_AC.asc,AFE dan ADC / C,.ac dec 100 1 1G,"V(o), V(hold)",,Chapter10/simulasi/C.cir,901
+10,Bab_10/04_C_Tran.asc,AFE dan ADC / C,.tran 0 22u 0 2n,"V(o), V(hold)",,Chapter10/simulasi/Ctran.cir,11288
+10,Bab_10/05_A_fix_AC.asc,AFE dan ADC / A_fix,.ac dec 100 1 1G,"V(o), V(hold)",,Chapter10/simulasi/A_fix.cir,901
+10,Bab_10/05_A_fix_Tran.asc,AFE dan ADC / A_fix,.tran 0 22u 0 2n,"V(o), V(hold)",,Chapter10/simulasi/A_fixtran.cir,11296
+10,Bab_10/06_B_fix_AC.asc,AFE dan ADC / B_fix,.ac dec 100 1 1G,"V(o), V(hold)",,Chapter10/simulasi/B_fix.cir,901
+10,Bab_10/06_B_fix_Tran.asc,AFE dan ADC / B_fix,.tran 0 22u 0 2n,"V(o), V(hold)",,Chapter10/simulasi/B_fixtran.cir,11296
+10,Bab_10/07_C_fix_AC.asc,AFE dan ADC / C_fix,.ac dec 100 1 1G,"V(o), V(hold)",,Chapter10/simulasi/C_fix.cir,901
+10,Bab_10/07_C_fix_Tran.asc,AFE dan ADC / C_fix,.tran 0 22u 0 2n,"V(o), V(hold)",,Chapter10/simulasi/C_fixtran.cir,11296
+10,Bab_10/08_Loop.asc,Respons loop,.ac dec 80 10 100Meg,"V(v), V(o)",,Chapter10/simulasi/Nloop.cir,561
+11,Bab_11/01_SAR_N.asc,SAR 10 bit / N,.tran 0 7.2u 0 1n uic,"V(h), V(ref), V(c9)",Kolom bit dari MSB ke LSB. Kode akhir dibaca di c9. Komparator perilaku.,Chapter11/simulasi/N.cir,8443
+11,Bab_11/02_SAR_A.asc,SAR 10 bit / A,.tran 0 7.2u 0 1n uic,"V(h), V(ref), V(c9)",Kolom bit dari MSB ke LSB. Kode akhir dibaca di c9. Komparator perilaku.,Chapter11/simulasi/A.cir,8372
+11,Bab_11/03_SAR_B.asc,SAR 10 bit / B,.tran 0 7.2u 0 1n uic,"V(h), V(ref), V(c9)",Kolom bit dari MSB ke LSB. Kode akhir dibaca di c9. Komparator perilaku.,Chapter11/simulasi/B.cir,7944
+11,Bab_11/04_SAR_C.asc,SAR 10 bit / C,.tran 0 7.2u 0 1n uic,"V(h), V(ref), V(c9)",Kolom bit dari MSB ke LSB. Kode akhir dibaca di c9. Komparator perilaku.,Chapter11/simulasi/C.cir,7944
+11,Bab_11/05_SAR_A_fix.asc,SAR 10 bit / A_fix,.tran 0 7.2u 0 1n uic,"V(h), V(ref), V(c9)",Kolom bit dari MSB ke LSB. Kode akhir dibaca di c9. Komparator perilaku.,Chapter11/simulasi/A_fix.cir,8443
+11,Bab_11/06_SAR_B_fix.asc,SAR 10 bit / B_fix,.tran 0 7.2u 0 1n uic,"V(h), V(ref), V(c9)",Kolom bit dari MSB ke LSB. Kode akhir dibaca di c9. Komparator perilaku.,Chapter11/simulasi/B_fix.cir,8443
+11,Bab_11/07_SAR_C_fix.asc,SAR 10 bit / C_fix,.tran 0 7.2u 0 1n uic,"V(h), V(ref), V(c9)",Kolom bit dari MSB ke LSB. Kode akhir dibaca di c9. Komparator perilaku.,Chapter11/simulasi/C_fix.cir,8443
+11,Bab_11/08_sa_10_0_2.asc,Komparator StrongARM,.tran 0 271n 0 .1n,"V(b,a), V(gp,gn)","Parameter nama file = Vin (uV), delta Vth (uV), Cgd (fF).",Perbaikan/sa_10_0_2.cir,2834
+11,Bab_11/09_sa_10_500_2.asc,Komparator StrongARM,.tran 0 271n 0 .1n,"V(b,a), V(gp,gn)","Parameter nama file = Vin (uV), delta Vth (uV), Cgd (fF).",Perbaikan/sa_10_500_2.cir,2835
+11,Bab_11/10_sa_1000_500_2.asc,Komparator StrongARM,.tran 0 271n 0 .1n,"V(b,a), V(gp,gn)","Parameter nama file = Vin (uV), delta Vth (uV), Cgd (fF).",Perbaikan/sa_1000_500_2.cir,2835
+11,Bab_11/latch_5000_10.asc,Latch silang,.tran 0 500n 0 .1n uic,"V(a,b)",,Chapter11/Revisi/latch_5000_10.cir,5011
+11,Bab_11/latch_500_10.asc,Latch silang,.tran 0 500n 0 .1n uic,"V(a,b)",,Chapter11/Revisi/latch_500_10.cir,5023
+12,Bab_12/01_PLL_N.asc,PLL rata-rata / N,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/N.cir,22511
+12,Bab_12/02_PLL_A.asc,PLL rata-rata / A,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/A.cir,22511
+12,Bab_12/03_PLL_B.asc,PLL rata-rata / B,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/B.cir,22511
+12,Bab_12/04_PLL_C.asc,PLL rata-rata / C,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/C.cir,22511
+12,Bab_12/05_PLL_A_fix.asc,PLL rata-rata / A_fix,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/A_fix.cir,22511
+12,Bab_12/06_PLL_B_fix.asc,PLL rata-rata / B_fix,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/B_fix.cir,22511
+12,Bab_12/07_PLL_C_fix.asc,PLL rata-rata / C_fix,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/C_fix.cir,22511
+12,Bab_12/08_PLL_High.asc,PLL rata-rata / High,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/High.cir,22511
+12,Bab_12/09_PLL_Low.asc,PLL rata-rata / Low,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/Low.cir,22511
+12,Bab_12/10_PLL_Near.asc,PLL rata-rata / Near,.tran 2n 45u uic,"V(freq), V(ctrl), V(fb)",Model perilaku. V(freq) menyatakan frekuensi dalam Hz. Gangguan eksternal Python tidak disertakan.,Chapter12/simulasi/Near.cir,22511
+12,Bab_12/VCO_0.asc,Osilator cincin,.tran 0 100n 0 10p uic,"V(a), V(b), V(c)",Kapasitansi sudah ditetapkan per kasus. Kontrol u adalah penanda kondisi.,Chapter12/simulasi/ring0.cir,10011
+12,Bab_12/VCO_1.asc,Osilator cincin,.tran 0 100n 0 10p uic,"V(a), V(b), V(c)",Kapasitansi sudah ditetapkan per kasus. Kontrol u adalah penanda kondisi.,Chapter12/simulasi/ring1.cir,10011
+12,Bab_12/VCO_2.asc,Osilator cincin,.tran 0 100n 0 10p uic,"V(a), V(b), V(c)",Kapasitansi sudah ditetapkan per kasus. Kontrol u adalah penanda kondisi.,Chapter12/simulasi/ring2.cir,10011
+12,Bab_12/VCO_3.asc,Osilator cincin,.tran 0 100n 0 10p uic,"V(a), V(b), V(c)",Kapasitansi sudah ditetapkan per kasus. Kontrol u adalah penanda kondisi.,Chapter12/simulasi/ring3.cir,10011
+12,Bab_12/VCO_4.asc,Osilator cincin,.tran 0 100n 0 10p uic,"V(a), V(b), V(c)",Kapasitansi sudah ditetapkan per kasus. Kontrol u adalah penanda kondisi.,Chapter12/simulasi/ring4.cir,10011
+13,Bab_13/01_REF_N.asc,Referensi dan startup,.tran 20n 25u uic,"V(q), V(x), V(out)",,Chapter13/simulasi/N.cir,1445
+13,Bab_13/02_REF_A.asc,Referensi dan startup,.tran 20n 25u uic,"V(q), V(x), V(out)",,Chapter13/simulasi/A.cir,1308
+13,Bab_13/03_REF_B.asc,Referensi dan startup,.tran 20n 25u uic,"V(q), V(x), V(out)",,Chapter13/simulasi/B.cir,1415
+13,Bab_13/04_REF_C.asc,Referensi dan startup,.tran 20n 25u uic,"V(q), V(x), V(out)",,Chapter13/simulasi/C.cir,1445
+13,Bab_13/05_REF_A_fix.asc,Referensi dan startup,.tran 20n 25u uic,"V(q), V(x), V(out)",,Chapter13/simulasi/A_fix.cir,1445
+13,Bab_13/06_REF_B_fix.asc,Referensi dan startup,.tran 20n 25u uic,"V(q), V(x), V(out)",,Chapter13/simulasi/B_fix.cir,1445
+13,Bab_13/07_REF_C_fix.asc,Referensi dan startup,.tran 20n 25u uic,"V(q), V(x), V(out)",,Chapter13/simulasi/C_fix.cir,1445
+13,Bab_13/08_REF_psrr.asc,Referensi dan startup,.ac dec 40 10 10Meg,V(out),,Chapter13/simulasi/psrr.cir,241
+14,Bab_14/01_RC_N.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/N.cir,25064
+14,Bab_14/02_RC_PRE.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/PRE.cir,25064
+14,Bab_14/03_RC_A.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/A.cir,25064
+14,Bab_14/04_RC_B.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/B.cir,25064
+14,Bab_14/05_RC_C.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/C.cir,25183
+14,Bab_14/06_RC_A_fix.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/A_fix.cir,25064
+14,Bab_14/07_RC_B_fix.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/B_fix.cir,25064
+14,Bab_14/08_RC_C_fix.asc,Parasitik distribusi referensi,.tran 0 5u 0 .2n,"V(x,g), V(va,vb), V(g)",Jaringan ekuivalen RC dari studi geometri.,Chapter14/simulasi/C_fix.cir,25064
+15,Bab_15/C01_Bias_resistif.asc,Bias resistif,.op,v(g),,Chapter15/simulasi/C01.cir,1
+15,Bab_15/C02_Cermin_1_1.asc,Cermin 1:1,.op,Id(M2),,Chapter15/simulasi/C02.cir,1
+15,Bab_15/C03_Cermin_berskala.asc,Cermin berskala,.op,Id(M2),,Chapter15/simulasi/C03.cir,1
+15,Bab_15/C04_Cermin_cascode.asc,Cermin cascode,.op,v(x),,Chapter15/simulasi/C04.cir,1
+15,Bab_15/C05_Bias_dengan_startup.asc,Bias dengan startup,.tran 2n 10u,v(q),,Chapter15/simulasi/C05.cir,5038
+15,Bab_15/C06_Common_source_resistif.asc,Common-source resistif,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C06.cir,211
+15,Bab_15/C07_Beban_aktif.asc,Beban aktif,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C07.cir,211
+15,Bab_15/C08_Degenerasi_sumber.asc,Degenerasi sumber,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C08.cir,211
+15,Bab_15/C09_Common_gate.asc,Common-gate,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C09.cir,211
+15,Bab_15/C10_Follower_MOS.asc,Follower MOS,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C10.cir,211
+15,Bab_15/C11_Buffer_loop_tertutup.asc,Buffer loop tertutup,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C11.cir,211
+15,Bab_15/C12_Transimpedansi.asc,Transimpedansi,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C12.cir,211
+15,Bab_15/C13_Pasangan_diferensial.asc,Pasangan diferensial,.ac dec 30 10 100meg,"v(o,l)",,Chapter15/simulasi/C13.cir,211
+15,Bab_15/C14_Pasangan_beban_cermin.asc,Pasangan beban cermin,.ac dec 30 10 100meg,v(vout),,Chapter15/simulasi/C14.cir,211
+15,Bab_15/C15_Pasangan_degeneratif.asc,Pasangan degeneratif,.ac dec 30 10 100meg,"v(o,l)",,Chapter15/simulasi/C15.cir,211
+15,Bab_15/C16_OTA_dan_CMFB.asc,OTA dan CMFB,.op,v(o),,Chapter15/simulasi/C16.cir,1
+15,Bab_15/C17_Tahap_cascode.asc,Tahap cascode,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C17.cir,211
+15,Bab_15/C18_Folded_cascode.asc,Folded cascode,.op,Id(M3),,Chapter15/simulasi/C18.cir,1
+15,Bab_15/C19_Cascode_berbantuan.asc,Cascode berbantuan,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C19.cir,211
+15,Bab_15/C20_OTA_Miller.asc,OTA Miller,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C20.cir,211
+15,Bab_15/C21_Driver_kapasitif.asc,Driver kapasitif,.ac dec 30 10 100meg,v(out),,Chapter15/simulasi/C21.cir,211
+15,Bab_15/C22_PGA.asc,PGA,.ac dec 30 10 100meg,v(o),,Chapter15/simulasi/C22.cir,211
+15,Bab_15/C23_Referensi_presisi.asc,Referensi presisi,.op,v(o),,Chapter15/simulasi/C23.cir,1
+15,Bab_15/C24_Distribusi_referensi.asc,Distribusi referensi,.tran .1n 100n,v(o),,Chapter15/simulasi/C24.cir,1028
+15,Bab_15/C25_LDO.asc,LDO,.op,v(o),,Chapter15/simulasi/C25.cir,1
+15,Bab_15/C26_Sakelar_CMOS.asc,Sakelar CMOS,.tran .1n 100n uic,v(o),,Chapter15/simulasi/C26.cir,1012
+15,Bab_15/C27_Komparator_regeneratif.asc,Komparator regeneratif,.tran 5p 20n uic,"v(a,b)",,Chapter15/simulasi/C27.cir,4011
+15,Bab_15/C28_CDAC.asc,CDAC,.tran .1n 30n,v(x),,Chapter15/simulasi/C28.cir,338
+15,Bab_15/C29_Osilator_cincin.asc,Osilator cincin,.tran 10p 100n uic,v(a),,Chapter15/simulasi/C29.cir,10011
+15,Bab_15/C30_PFD.asc,Pendeteksi fase / model waktu,.tran 0 40n 0 20p,"V(ref), V(fb), V(up), V(down)","Ubah dt ke -2n, 0 atau 2n. Pulsa tunggal, model perilaku dari tabel waktu Python.",Baru,2030
+15,Bab_15/C31_Pompa_muatan.asc,Pompa muatan,.tran .01n 10n,v(x),,Chapter15/simulasi/C31.cir,1029
+15,Bab_15/driver_N.asc,driver N,.ac dec 100 1 1G,v(o),,Chapter15/simulasi/driver_N.cir,901
+15,Bab_15/driver_pulih.asc,driver pulih,.ac dec 100 1 1G,v(o),,Chapter15/simulasi/driver_pulih.cir,901
+15,Bab_15/driver_rusak.asc,driver rusak,.ac dec 100 1 1G,v(o),,Chapter15/simulasi/driver_rusak.cir,901
+15,Bab_15/filter.asc,filter,.ac lin 20 50 1000,v(a),,Chapter15/simulasi/filter.cir,20
+15,Bab_15/macro_N.asc,macro N,.ac dec 80 10 100Meg,V(vout),,Chapter15/simulasi/macro_N.cir,561
+15,Bab_15/macro_fix.asc,macro fix,.ac dec 80 10 100Meg,V(vout),,Chapter15/simulasi/macro_fix.cir,561
+15,Bab_15/macro_load.asc,macro load,.ac dec 80 10 100Meg,V(vout),,Chapter15/simulasi/macro_load.cir,561
+16,Bab_16/D0.asc,Gangguan catu,.tran .1u 300u,"V(d), V(c), V(pin)",,Chapter16/simulasi/D0.cir,3032
+16,Bab_16/D140.asc,Gangguan catu,.tran .1u 300u,"V(d), V(c), V(pin)",,Chapter16/simulasi/D140.cir,3032
+16,Bab_16/D220.asc,Gangguan catu,.tran .1u 300u,"V(d), V(c), V(pin)",,Chapter16/simulasi/D220.cir,3032
+16,Bab_16/D300.asc,Gangguan catu,.tran .1u 300u,"V(d), V(c), V(pin)",,Chapter16/simulasi/D300.cir,3032
+16,Bab_16/VI0.asc,Daya dua kanal,.tran 2u 20m,"V(v), V(i), V(p)",,Chapter16/simulasi/VI0.cir,10008
+16,Bab_16/VI1.asc,Daya dua kanal,.tran 2u 20m,"V(v), V(i), V(p)",,Chapter16/simulasi/VI1.cir,10008
+16,Bab_16/VI20.asc,Daya dua kanal,.tran 2u 20m,"V(v), V(i), V(p)",,Chapter16/simulasi/VI20.cir,10008
+16,Bab_16/penerima.asc,Penerima CMOS,.tran .1n 500n,"V(in), V(x), V(out)",,Chapter16/simulasi/penerima.cir,5189

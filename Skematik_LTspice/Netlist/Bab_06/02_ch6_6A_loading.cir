@@ -1,0 +1,6 @@
+* 02_ch6_6A_loading
+Vth in 0 dc 1
+Rs in x 2k
+Rin x 0 4meg
+.op
+.end

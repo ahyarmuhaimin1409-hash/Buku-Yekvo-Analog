@@ -1,0 +1,38 @@
+* 06_AFE_pulih
+Vdd dd 0 1.8
+Vcm cm 0 .9
+Vd d 0 pulse(-20m 20m 1u 1n 1n 4u 8u)
+Ep p cm d 0 .5
+Rsp p gp 1k
+Rbp gp cm 2000000.0
+En n cm d 0 -.5
+Rsn n gn 1k
+Rbn gn cm 2000000.0
+I1 dd ref1 90u
+Mref1 ref1 ref1 0 0 YKN w=100u l=1u
+Mt1 t1 ref1 0 0 YKN w=100u l=1u
+Rn1 dd an 21200
+Mm1a an gp sa1 0 YKN w=36u l=1u
+Ra1 sa1 t1 3100
+Rp1 dd ap 21200
+Mm1b ap gn sb1 0 YKN w=36u l=1u
+Rb1 sb1 t1 3100
+I2 dd ref2 90u
+Mref2 ref2 ref2 0 0 YKN w=100u l=1u
+Mt2 t2 ref2 0 0 YKN w=100u l=1u
+Rn2 dd on 21200
+Mm2a on ap sa2 0 YKN w=36u l=1u
+Ra2 sa2 t2 2250
+Rp2 dd op 21200
+Mm2b op an sb2 0 YKN w=36u l=1u
+Rb2 sb2 t2 2250
+Epbuf bp 0 op 0 1
+Rp bp sp 1500
+Csp sp 0 5p
+Enbuf bn 0 on 0 1
+Rn bn sn 1500
+Csn sn 0 5p
+.tran 0 1.6u 0 .1n
+.temp 27
+.model YKN NMOS (level=1 vto=.45 kp=180u lambda=.03)
+.end

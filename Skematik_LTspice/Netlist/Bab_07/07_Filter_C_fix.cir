@@ -1,0 +1,26 @@
+* 07_Filter_C_fix
+Vdd d 0 1.8
+Vin in 0 pulse(.55 .55001 1u 1n 1n 200u 400u) ac 1
+Rs in g 100k
+Ci g 0 5p
+Rd d a 20k
+M1 a g 0 0 n w=10u l=1u
+Cgd g a 0.5p
+Eb b 0 a 0 1
+Rn b x 20k
+Cn x 0 10p
+Ef e 0 x 0 1
+Rf e f 10k
+Cf f 0 1.5915494309189532e-10
+Ed drv 0 f 0 1
+Ro drv sw 1k
+Ron sw adc 500
+Cs adc 0 20p
+Vtest test 0 pulse(0 1 1u .1n .1n 200u 400u)
+Rt test h 1.5k
+Ch h 0 20p
+.ac dec 80 10 100Meg
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.35 kp=200u lambda=.05)
+.model p pmos(level=1 vto=-.35 kp=100u lambda=.05)
+.end

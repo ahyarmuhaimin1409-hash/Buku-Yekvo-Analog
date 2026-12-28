@@ -1,0 +1,42 @@
+* ============================================================
+* CHAPTER 2.10A - BREAK COMPLIANCE
+* Controlled failure: force NMOS output branch below compliance
+* ============================================================
+
+.title CH2.10A - NMOS Current Sink Compliance Sweep
+
+* Supply rail
+VDD vdd 0 3.3
+
+* Output voltage sweep source
+VOUT out 0 0
+
+* Reference branch
+RREF vdd bias 120k
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+
+* Output current sink
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+
+* Educational MOSFET model
+.model NMOS_MODEL NMOS (
++ LEVEL=1
++ VTO=0.7
++ KP=100u
++ LAMBDA=0.02
+)
+
+.control
+set noaskquit
+
+* Sweep output voltage from 0 to 3.3 V
+dc VOUT 0 3.3 0.01
+
+* Save output voltage and output transistor current
+* FIX: 'v(out) -i(VOUT)' was parsed as ONE expression v(out)-i(VOUT); define the current as its own vector
+let iout = -i(VOUT)
+wrdata ch2_10a_compliance_sweep.dat v(out) iout
+
+.endc
+
+.end

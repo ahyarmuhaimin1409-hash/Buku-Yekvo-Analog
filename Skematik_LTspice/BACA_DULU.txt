@@ -1,0 +1,24 @@
+﻿SKEMATIK ANALOG DESIGNER  /  BAB 0–16
+
+1. Ekstrak seluruh ZIP. Pertahankan file YK_*.asy di folder yang sama dengan .asc.
+2. Buka Indeks.html di browser untuk melihat gambar, nama file dan titik ukur. Semua gambar dibuat dari koordinat skematik dan simbol secara lokal.
+3. Di LTspice, pilih File > Open lalu pilih Bab_00/01_RC.asc. Jalankan Run lalu klik kabel out. Untuk model langkah ini, tegangan out pada 1 µs sekitar 1,164 V. Jangan buka .asy untuk menjalankan simulasi.
+4. Untuk beda tegangan, tambahkan ekspresi seperti V(a,b) di Add Trace. .op menghasilkan titik kerja, .dc menyapu sumber, .ac menghitung respons frekuensi dan .tran menampilkan perubahan terhadap waktu.
+5. Nama node yang identik menghubungkan kabel meski letaknya berjauhan. Pada MOS empat kaki, gate berada di kiri dan bulk di kanan. Nilai panjang sumber serta ekspresi B tersedia di atribut Value. Label ukuran W dan L berupa catatan awal. Jika mengubah MOS, perbarui SpiceLine dan catatannya.
+6. Jika simbol tidak terbaca, cek apakah .asy sudah ikut diekstrak. File .cir di Netlist/Bab_XX dapat dibuka terpisah sebagai teks dan dijalankan tanpa simbol.
+
+CONTOH PERBANDINGAN
+Bab 1   — Bandingkan 01 dengan 06 untuk melihat perubahan bandwidth akibat CL.
+Bab 3   — Bandingkan 07 dengan 13 untuk RL 1 TΩ dan 5 kΩ, atau 14 dengan 15 untuk degenerasi.
+Bab 4   — Buka 10 dan 11 untuk dua lebar Mt. Gunakan I(Vs1)+I(Vs2) untuk arus total. Di 14 dan 15, ambil V(a,b) pada frekuensi sama. Selisih magnitudo dB kedua kurva adalah CMRR untuk ketidakseimbangan 1%. Pada 12 dan 13 simetri ideal dapat memberi amplitudo nol.
+Bab 6   — Bandingkan 03, 07, 08 pada 110 ns. Untuk dua tahap gunakan 04, 05 dan 06.
+Bab 7–14 — N adalah kondisi nominal. A, B dan C menandai kasus gangguan, fix menandai rangkaian setelah pemulihan. Beberapa gangguan berasal dari pemrosesan Python sehingga rangkaian dapat identik.
+Bab 11  — Baca V(c9) pada akhir analisis SAR. Untuk StrongARM bandingkan 08, 09 dan 10 memakai V(b,a). Kasus 09 sengaja menguji keputusan salah.
+Bab 12  — V(freq) adalah representasi numerik frekuensi dalam Hz. VCO memakai kapasitor tetap per kasus.
+Bab 15  — C30 memakai dua tepi tunggal dengan parameter dt. Nilai 2n memberi pulsa UP sekitar 2 ns. Ubah ke -2n untuk DOWN. Makro 90 transistor dari penguji belum tersedia.
+Bab 16  — Bandingkan VI0, VI1, VI20 untuk pergeseran waktu 0, 1 dan 20 µs. V(p) merupakan produk dua sinyal ternormalisasi.
+
+CAKUPAN
+Paket mandiri pendamping revisi Buku-Yekvo-Analog (e5e5eb9) dan Analog Designer, Kuntjoro Pinardi, 2026. Jumlah file mencakup varian simulasi dan beberapa rangkaian identik dengan tujuan uji berbeda. Paket mencakup contoh utama tiap bab, bukan setiap gambar atau semua kombinasi parameter. Satu jenis analisis dipilih per lembar. Skrip .control, alter, plot, Monte Carlo, data layout, fault digital, perhitungan FFT serta pengolahan Python tetap berada di arsip jawaban sebelumnya.
+Bab 6 AFE 04–06 menggunakan NMOS Level 1, VTO 0,45 V, KP 180 µA/V² dan lambda 0,03/V sebagai pendekatan portabel. Tidak setara numerik dengan SKY130. Bab 11, 12, 13, 15 dan 16 juga memuat model perilaku. C30 merupakan adaptasi baru dari tabel waktu Python.
+Semua 200 skematik diperiksa dengan membaca pin, kawat, label, nilai serta urutan terminal simbol dan merekonstruksi netlist. Semua menghasilkan baris data pada ngspice dengan penyesuaian dialek SINE ke SIN, if ke ternary_fcn, operator logika, serta langkah awal .tran. Jumlah titik pada Daftar.csv adalah hasil uji ngspice. Keberhasilan simulasi tidak menjamin spesifikasi desain terpenuhi. Aplikasi LTspice tidak tersedia di lingkungan pengujian sehingga pembukaan dan Run langsung belum terverifikasi.

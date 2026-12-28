@@ -1,0 +1,23 @@
+* Ch6 6A - loading: sensor Rs ke Rin (ekuivalen single-ended dari jalur differential)
+* Rs = 2k (differential), Rin = Rin_diff = 2 x Rbias per leg. Vth = 1 V, jadi v(x) = rasio langsung.
+* Prediksi di dokumen (v(x), loss %):
+*   Rin 4meg : 0.9995003, 0.0500 %   (Rbias 2M per leg, nominal)
+*   Rin 1meg : 0.9980040, 0.1996 %   (Rbias 500k per leg)
+*   Rin 200k : 0.9900990, 0.9901 %   (Rbias 100k per leg, serangan 6A)
+*   Rin 40k  : 0.9523810, 4.7619 %   (Rbias 20k per leg)
+* Jalankan: ngspice -b -o 6A_log.txt ch6_6A_loading.cir
+
+Vth in 0 dc 1
+Rs  in x 2k
+Rin x 0 4meg
+
+.control
+foreach r 4meg 1meg 200k 40k
+  alter Rin = $r
+  op
+  echo "Rin_diff = $r"
+  print v(x)
+  print 100*(1-v(x))
+end
+.endc
+.end

@@ -1,0 +1,16 @@
+* Bab 1.11 - common-source NMOS, model pengajaran
+.param VG=0.6 AMP=10m CLOAD=2p
+VDD vdd 0 1.8
+VIN in 0 DC {VG} AC 1 SIN({VG} {AMP} 100k)
+RL vdd out 20k
+VID out drain 0
+M1 drain in 0 0 MOS_AJAR W=42u L=1u
+VIC out cap 0
+CL cap 0 {CLOAD}
+.model MOS_AJAR NMOS (LEVEL=1 VTO=0.5 KP=200u LAMBDA=0.238095238095)
+.temp 27
+.options reltol=1e-6 abstol=1e-12
+.op
+* .ac dec 200 1k 100Meg
+* .tran 10n 100u 0 10n
+.end

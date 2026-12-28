@@ -1,0 +1,6 @@
+Jalur,Pemilik,Ukuran uji,Syarat
+X,Buffer,Sisa 150 ns,"<0,1 mV"
+A dan B,Rasio,Selisih DC,<1 mV
+G,Return,Puncak 2 mA,<2 mV
+Metal demo,Geometri,Lebar dan jarak,≥1 µm
+Port demo,Konektivitas,Pasangan terminal,Empat pasang tepat

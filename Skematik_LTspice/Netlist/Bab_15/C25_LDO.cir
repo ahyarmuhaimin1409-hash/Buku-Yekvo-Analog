@@ -1,0 +1,12 @@
+* C25_LDO
+Vdd d 0 1.8
+Bamp g 0 v=min(1.8,max(0,.95+100*(v(f)-.6)))
+Mp o g d d p w=30u l=1u
+R1 o f 100k
+R2 f 0 100k
+Rload o 0 5k
+.op
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.end

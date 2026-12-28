@@ -1,0 +1,12 @@
+* C05_Bias_dengan_startup
+Vdd d 0 1.8
+Istart 0 q pulse(0 2u 1n .1n .1n 300n 20u)
+Cq q 0 1p
+Bbias 0 q i=if((v(q)>.25),1u,0)
+Rq q 0 1meg
+.tran 2n 10u
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.options method=gear
+.end

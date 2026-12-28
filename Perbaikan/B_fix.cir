@@ -1,0 +1,23 @@
+B_fix
+V5 rail 0 5
+Vcm cm 0 dc 2 ac 0
+Vd vd 0 dc 0 ac 1
+Ep p cm vd 0 .5
+En n cm vd 0 -.5
+R1 rail a 10k
+R2 rail b 10000
+Vs1 a d1 0
+Vs2 b d2 0
+Mx d1 p t 0 nx w=10u l=1u
+My d2 n t 0 ny w=10u l=1u
+.model nx nmos level=1 vto=.8 kp=100u lambda=.02
+.model ny nmos level=1 vto=0.8 kp=100u lambda=.02
+It t 0 100u
+.options reltol=1e-7 abstol=1e-13
+.control
+set wr_singlescale
+set numdgt=12
+dc Vd -.02 .02 .0001
+wrdata B_fix.dat v(cm) v(vd) v(t) i(Vs1) i(Vs2) v(a,b)
+.endc
+.end

@@ -1,0 +1,16 @@
+* D140
+.options reltol=1e-6 vntol=1e-9
+Vdd d 0 pwl(0 1.8 99u 1.8 105u 1.6600000000000001 190u 1.6600000000000001 200u 1.8)
+Bcore c 0 v=.8-.15*max(0,1.7-v(d))
+Escale b 0 c 0 1.5
+Rdist b pin 10
+Cdec pin 0 100n
+Iload pin 0 pulse(0 20u 102u .1u .1u 90u 1m)
+.control
+set wr_singlescale
+set numdgt=10
+tran .1u 300u
+wrdata D140.dat v(d) v(c) v(pin)
+quit
+.endc
+.end

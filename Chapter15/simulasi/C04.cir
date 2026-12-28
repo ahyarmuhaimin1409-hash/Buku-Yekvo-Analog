@@ -1,0 +1,19 @@
+* C04
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+Vdd d 0 1.8
+Iref d g 10u
+M1 g g 0 0 n w=2.5u l=1u
+Vo o 0 1
+M2 x g 0 0 n w=2.5u l=1u
+M3 o b x 0 n w=2.5u l=1u
+Vb b 0 .95
+.control
+set wr_singlescale
+set numdgt=10
+op
+wrdata C04.dat v(x)
+quit
+.endc
+.end

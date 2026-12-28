@@ -1,0 +1,28 @@
+* 05_Tanpa_start
+VDD vdd 0 PWL(0 0 0.1u 0 1.1u 3.3)
+CBN vbn 0 1p
+CBP vbp vdd 1p
+M3 n3 vbp vdd vdd PMOS_MODEL W=20u L=1u
+VM1 n3 vbn 0
+M1 vbn vbn 0 0 NMOS_MODEL W=10u L=1u
+M4 vbp vbp vdd vdd PMOS_MODEL W=20u L=1u
+M2 vbp vbn ns 0 NMOS_MODEL W=40u L=1u
+RS ns 0 {RSV}
+MPD nline vbp vdd vdd PMOS_MODEL W=5u L=1u
+RDIST nline vloc 100k
+MLOC vloc vloc 0 0 NMOS_MODEL W=2.5u L=1u
+CLOC vloc 0 2p
+VMA vdd la 0
+RLA la oa 82.5k
+MA oa vloc 0 0 NMOS_MODEL W=10u L=1u
+VMB vdd lb 0
+RLB lb ob 41.25k
+MB ob vbn 0 0 NMOS_MODEL W=20u L=1u
+VMC vdd lc 0
+RLC lc oc 16.5k
+MC oc vbn 0 0 NMOS_MODEL W=50u L=1u
+.tran 0 50u 0 5n
+.param RSV=5.24k
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model PMOS_MODEL PMOS (LEVEL=1 VTO=-0.7 KP=50u LAMBDA=0.02)
+.end

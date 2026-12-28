@@ -1,0 +1,49 @@
+* 13_ac10000_0
+VDD vdd 0 3.3
+CBN vbn 0 1p
+CBP vbp vdd 1p
+M3 n3 vbp vdd vdd PMOS_MODEL W=20u L=1u
+VM1 n3 vbn 0
+M1 vbn vbn 0 0 NMOS_MODEL W=10u L=1u
+M4 vbp vbp vdd vdd PMOS_MODEL W=20u L=1u
+M2 vbp vbn ns 0 NMOS_MODEL W=40u L=1u
+RS ns 0 {RSV}
+MSP x 0 vdd vdd PMOS_MODEL W=1u L=100u
+MSN x vbn 0 0 NMOS_MODEL W=10u L=1u
+MSU vbp x 0 0 NMOS_MODEL W=2u L=1u
+MPD nline vbp vdd vdd PMOS_MODEL W=5u L=1u
+RDIST nline vloc 100k
+MLOC vloc vloc 0 0 NMOS_MODEL W=2.5u L=1u
+CLOC vloc 0 2p
+VMA vdd la 0
+RLA la oa 82.5k
+MA oa vloc 0 0 NMOS_MODEL W=10u L=1u
+VMB vdd lb 0
+RLB lb ob 41.25k
+MB ob vbn 0 0 NMOS_MODEL W=20u L=1u
+VMC vdd lc 0
+RLC lc oc 16.5k
+MC oc vbn 0 0 NMOS_MODEL W=50u L=1u
+V5 rail 0 5
+Vcm cm 0 dc 2 ac 1
+Vd vd 0 dc 0 ac 0
+Ep p cm vd 0 .5
+En n cm vd 0 -.5
+R1 rail a 10k
+Vs1 a d1 0
+Mx d1 p t 0 nx w=10u l=1u
+Mt t vbn 0 0 NMOS_MODEL w=49.925u l=1u
+R2 rail b 10000
+Vs2 b d2 0
+My d2 n t 0 ny w=10u l=1u
+Cp a 0 10p
+Cn b 0 10p
+.ac dec 10 10 10Meg
+.model nx nmos level=1 vto=.8 kp=100u lambda=.02
+.model ny nmos level=1 vto=0.8 kp=100u lambda=.02
+.param RSV=5.24k
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model PMOS_MODEL PMOS (LEVEL=1 VTO=-0.7 KP=50u LAMBDA=0.02)
+.nodeset v(vbn)=.9 v(vbp)=2.4
+.options reltol=1e-7 abstol=1e-13
+.end

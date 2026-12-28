@@ -1,0 +1,12 @@
+* 02_Startup
+VDD vdd 0 PWL(0 0 100n 0 1u 3.3)
+VSTART start 0 PULSE(0 3.3 2u 10n 10n 48u 100u)
+RREF vdd bias 120k
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+RLOAD vdd out 100k
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+MSTART bias start vdd vdd PMOS_MODEL L=1u W=1u
+.tran 0 10u 0 2n
+.model NMOS_MODEL NMOS ( LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02 )
+.model PMOS_MODEL PMOS ( LEVEL=1 VTO=-0.7 KP=50u LAMBDA=0.02 )
+.end

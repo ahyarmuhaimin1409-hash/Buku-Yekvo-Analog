@@ -1,0 +1,13 @@
+* 03_ch3_cg
+VDD vdd 0 3.3
+VBG vbg 0 1.4
+VBT vbt 0 0.9
+RD vdd out 6.5k
+M1 out vbg src 0 NMOS_STD W=100u L=1u
+MT src vbt 0 0 NMOS_STD W=100u L=1u
+ISEN 0 src SINE(0 10u 1k) AC 1
+RSI src 0 100k
+.ac dec 80 10 100Meg
+.model NMOS_STD NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+.model NMOS_DC31 NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.25641)
+.end

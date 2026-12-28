@@ -1,0 +1,41 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * macro_fix
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1401
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vsup                                       1.8
+vcm                                        0.9
+inp                                        0.9
+inn                                        0.9
+vbn                                   0.664664
+vtail                                  0.35492
+vleft                                  1.20924
+vout                                   1.19701
+vinn#branch                                  0
+vinp#branch                                  0
+vcm#branch                                   0
+vdd#branch                         -3.3798e-05
+
+
+No. of Data Rows : 5008
+ngspice-44.2 done

@@ -1,0 +1,40 @@
+
+* =========================================
+* SECTION 2.9 - SUPPLY VARIATION
+* =========================================
+.title Section 2.9 - Current Mirror Supply Variation
+
+* Tegangan supply yang akan di-sweep
+VDD vdd 0 3.3
+
+* Reference branch
+RREF vdd bias 120k
+MREF bias bias 0 0 NMOS_MODEL L=1u W=10u
+
+* Output branch
+MOUT out bias 0 0 NMOS_MODEL L=1u W=10u
+
+* Menahan tegangan output tetap 1.5 V
+VOUT out 0 1.5
+
+* Model MOSFET
+.model NMOS_MODEL NMOS (LEVEL=1 VTO=0.7 KP=100u LAMBDA=0.02)
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+
+* Sweep VDD dari 2.5 V sampai 3.6 V
+dc VDD 2.5 3.6 0.05
+
+* Ambil data hasil simulasi
+let vdd_data = v(vdd)
+let iref_data = @rref[i]
+let iout_data = i(VOUT)
+
+* Simpan hasil ke CSV
+wrdata supply_variation_29.csv vdd_data iref_data iout_data
+
+.endc
+.end

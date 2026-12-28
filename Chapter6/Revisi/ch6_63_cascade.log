@@ -1,0 +1,21 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ch6 6.3 - cascade loading, model perilaku (vcvs), belum transistor
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+kasus awal: Rout1=20k, Rin2=100k (prediksi 16.667)
+v(out)/v(in) = 1.666667e+01
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+repair: Rout1=500, Rin2=1meg (prediksi 19.990)
+v(out)/v(in) = 1.999000e+01
+Note: Simulation executed from .control section 

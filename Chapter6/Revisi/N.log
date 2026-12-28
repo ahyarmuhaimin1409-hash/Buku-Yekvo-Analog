@@ -1,0 +1,57 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: afe diferensial 2 tahap, buffer terisolasi dan uji langkah terpisah
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 41
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+dd                                         1.8
+cm                                         0.9
+d                                            0
+p                                          0.9
+n                                          0.9
+gp                                         0.9
+gn                                         0.9
+ref1                                  0.626731
+t1                                   0.0951748
+an                                    0.985907
+sa1                                   0.214217
+ap                                    0.985907
+sb1                                   0.214217
+ref2                                  0.626731
+t2                                    0.185916
+on                                    0.908892
+sa2                                   0.280491
+op                                    0.908892
+sb2                                   0.280491
+drv                                          0
+a                                            0
+sh                                           0
+en#branch                           1.0842e-19
+ep#branch                           1.0842e-19
+vstep#branch                                 0
+vd#branch                                    0
+vcm#branch                         2.16946e-19
+vdd#branch                        -0.000340868
+
+ Reference value :  0.00000e+00
+No. of Data Rows : 1227
+ngspice-44.2 done

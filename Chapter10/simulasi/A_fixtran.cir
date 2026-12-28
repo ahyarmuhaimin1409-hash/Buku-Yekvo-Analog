@@ -1,0 +1,52 @@
+* A_fixtran
+.options reltol=1e-6 vntol=1e-9
+ 
+.model n nmos(level=1 vto=.35 kp=200u lambda=.0125)
+.model p pmos(level=1 vto=-.35 kp=100u lambda=.0125)
+Vdd d 0 1.8
+M1 m fb s 0 n w=9u l=1u
+M2 x u s 0 n w=9u l=1u
+M3 m m d d p w=18u l=1u
+M4 x m d d p w=17.78u l=1u
+M5 s bn 0 0 n w=18u l=1u
+.model n6 nmos(level=1 vto=.65 kp=200u lambda=.0125)
+M6 o x 0 0 n6 w=90u l=1u
+M7 o bp d d p w=180u l=1u
+Vbn bn 0 .5
+Vbp bp 0 1.3
+Cm m 0 .1p
+Cx x 0 .2p
+Cc x o .8p
+
+Vcm cm 0 .9
+Vin in 0 dc .01 ac 1 pwl(0 0 1u 0 1.001u .02 7u .02 7.001u 0 12u 0 12.001u .03 16u .03 16.001u .01 22u .01)
+Vp0 ref 0 .2
+Ep sp cm in 0 .5
+En sn cm in 0 -.5
+Rp sp p 10
+Rn sn n1 10
+Rbp bp1 p .01
+Rbn bn1 n1 .01
+R1 bn1 v 10k
+R2 o v 500k
+R3 bp1 u 10k
+R4 u ref 500000
+Riso o pad 1000
+Cboard pad 0 15p
+Cs hold 0 5p
+Efb fb 0 v 0 1
+.model sw1 sw(ron=500 roff=1e12 vt=.5)
+S1 pad hold clk 0 sw1
+Vclk clk 0 pulse(0 1 4u .1n .1n 2u 6u)
+Vpre pre 0 .2
+S2 pre hold inv 0 sw1
+Einv inv 0 value={1-v(clk)}
+
+.control
+set wr_singlescale
+set numdgt=10
+tran 2n 22u
+wrdata A_fixtran.dat v(o) v(pad) v(hold) v(clk) v(s)
+quit
+.endc
+.end

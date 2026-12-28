@@ -1,0 +1,19 @@
+* 05_RC_C
+Vcore core g pulse(.79 .8 1u .1n .1n 10u 20u) ac 1
+Rcore core raw 100k
+Rx raw x 4.0
+Cx x g 132.0f
+Ea a g x g 1
+Ra a va 6.0
+Ca va g 12.0f
+Rla va g 8k
+Eb b g x g 1
+Rb b vb 6.0
+Cb vb g 12.0f
+Rlb vb g 8k
+Isw 0 g pulse(0 2m 3u 5n 5n 100n 500n)
+Rg g 0 50.0
+Cg g 0 100.0f
+.tran 0 5u 0 .2n
+.options reltol=1e-6 vntol=1e-9
+.end

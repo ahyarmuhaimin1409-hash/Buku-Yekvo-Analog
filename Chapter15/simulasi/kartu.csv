@@ -1,0 +1,32 @@
+ID,Fungsi,Port,Alasan,Mekanisme,Hitung,Desain,Risiko,Uji,Tujuan
+C01,Bias resistif,Catu → VBN,Menetapkan arus awal,MOS dioda dan R membentuk titik potong,"115 kΩ untuk 10 µA, VGS ≈ 0,65 V",Ubah R atau W/L,VTH menggeser VBN,Ukur VBN dan arus R,21
+C02,Cermin 1:1,Iref → Io,Menyalin bias,Dua gate sama mengatur Vov,Io ≈ 10 µA,Samakan VDS,λ menyebabkan arus berbeda,Sapu tegangan keluaran,21
+C03,Cermin berskala,Iunit → 4I,Membagi arus antarblok,Empat lebar unit berbagi VGS,4 × 10 µA,Gunakan unit identik,Rute sumber tidak seimbang,Bandingkan Io/Iref,21
+C04,Cermin cascode,Bias → arus stabil,Mengurangi perubahan VDS,Gerbang cascode menahan x,"x ≈ 0,95 − 0,65 V",Atur bias atas,Compliance rendah,Ukur x saat beban berubah,21
+C05,Bias dengan startup,Pulsa → q,Keluar dari keadaan nol,Pulsa mengisi C hingga loop aktif,1 µA × 1 MΩ = 1 V,Lebar pulsa dan C,Muatan awal tidak cukup,Matikan pulsa setelah menyala,20
+C06,Common-source resistif,Gate → drain,Menguatkan tegangan,ΔId mengubah jatuh tegangan RD,gm × 9 kΩ ≈ 9,Atur RD dan arus,Klip di drain,Periksa bias sebelum AC,25
+C07,Beban aktif,Gate → Vo,Mendapat gain tinggi,ro paralel mengganti RD,1 mS × 250 kΩ ≈ 250,Atur λ dan panjang,Arus beban tidak cocok,Bandingkan titik kerja dua drain,27
+C08,Degenerasi sumber,Gate → Vo,Meluruskan respons,Rs melawan perubahan VGS,"9/(1+0,5) = 6",Tentukan Rs 500 Ω,Kehilangan headroom,Ukur gain dan Vs,26
+C09,Common-gate,Arus sumber → Vs,Menahan potensial sensor,Gerbang tetap memberi Rin rendah,1/2 mS = 500 Ω,Atur gm 2 mS,Body effect mengubah Rin,Injeksi arus kecil ke sumber,26
+C10,Follower MOS,Gate → sumber,Mengisolasi impedansi,Vs mengikuti Vg melalui gm,"2/(2+0,4) = 0,833","Pilih RL 2,5 kΩ",Beban menarik arus berlebih,Ukur rasio AC dan offset,29
+C11,Buffer loop tertutup,u → Vo,Menggerakkan beban,Vo kembali ke sisi pembalik,G = A/(1+A) ≈ 1,Pilih Cc dan bias,Pole beban mendekati lintas,Uji langkah dan PM,29
+C12,Transimpedansi,I → Vo,Mengubah arus ke tegangan,Rf mengembalikan arus sensor,"0,8 V/10 µA = 80 kΩ",Pilih Rf dan Cf,Kapasitansi sensor memicu peaking,Ukur Vo/I dan node jumlah,14
+C13,Pasangan diferensial,Vid → ΔVo,Menolak gerak bersama,Ekor membagi arus antara dua RD,"0,5 mS × 10 kΩ = 5",Jaga arus ekor 100 µA,Sumber ekor kehilangan ruang,Uji eksitasi lawan fase,25
+C14,Pasangan beban cermin,Vid → Vo,Menyatukan arus diferensial,Cermin menyalin cabang aktif,232 V/V × 1 mV,Seimbangkan cermin,ro terbatas mengurangi gain,Periksa arus M3 dan M4,26
+C15,Pasangan degeneratif,Vid → ΔVo,Memperluas linearitas,Dua Rs menurunkan gm efektif,"5/(1+0,25) = 4",Pilih Rs 500 Ω,Rs tidak seimbang,Bandingkan gain diferensial,25
+C16,OTA dan CMFB,Rerata Vo → ekor,Mengatur level keluaran,Servo mengubah arus ekor,"1,8 − 50 µA × 18 kΩ",Atur gain servo,Loop CM dapat berosilasi,Ukur rata-rata dan ganggu CM,30
+C17,Tahap cascode,Gate → Vo,Mengisolasi drain input,Transistor atas menahan x,1 mS × 9 kΩ ≈ 9,"Tentukan bias 0,95 V",Ayunan habis pada tumpukan,Uji x dan margin saturasi,20
+C18,Folded cascode,Cabang → lipatan,Memindahkan jalur sinyal,PMOS membawa sisa arus,80 − 50 = 30 µA,Atur arus injeksi,Cabang lipat kehabisan arus,Periksa KCL cabang,25
+C19,Cascode berbantuan,x → gate atas,Menaikkan ro lokal,Penguat tambahan menjaga x,Gain terbebani ≈ 9,Pilih gain bantu 3,Pole tambahan mengganggu loop,Lepas beban untuk menguji ro,17
+C20,OTA Miller,Vid → Vo,Menggabungkan dua tahap,Cc memisahkan pole,140 × 140 = 19.600,Pilih Cc 3 pF,Zero RHP menambah lag,Uji lintas dan langkah,17
+C21,Driver kapasitif,Vo → Cs,Mengisolasi kapasitor,Riso membatasi pulsa arus,"Gain DC ≈ 1, τ = 10 ns",100 Ω dan 100 pF,Settling lambat,Pantau dua sisi Riso,29
+C22,PGA,Kode → β,Menyesuaikan rentang,Umpan balik menetapkan gain,β = 1/4 memberi G = 4,Atur rasio pembagi,G tinggi menurunkan bandwidth,Sapu kode dan beban,26
+C23,Referensi presisi,CTAT + PTAT → Vref,Menahan drift,Bobot mengimbangi dua kemiringan,"0,68 + 9,6 × 0,054 V",Setel rasio,Kurvatur tersisa,Uji suhu dan titik trim,20
+C24,Distribusi referensi,Buffer → pin ADC,Menyediakan muatan lokal,C menyuplai arus sesaat,"1,2 V − 20 pC/10 nF",Atur C dan Rout,Droop di pin penerima,Uji pulsa 1 mA selama 20 ns,21
+C25,LDO,VDD → rel lokal,Menstabilkan catu,Penguat mengatur gate PMOS,"0,6 × (1+1) = 1,2 V",Atur divider dan pass FET,Dropout atau ESR,Sapu beban dan catu,17
+C26,Sakelar CMOS,Vin → Cs,Menahan nilai sesaat,NMOS dan PMOS mengisi C,"0,9(1−exp(−50/11,11)) V",Pilih W dan Cs,Ron berubah terhadap Vin,Ukur residu pada 50 ns,29
+C27,Komparator regeneratif,ΔV → logika,Menentukan tanda,Inverter silang memperbesar selisih,"ΔV akhir ≈ 1,8 V",Ubah gm/C,Metastabilitas dekat nol,Variasikan beda awal 1 mV,31
+C28,CDAC,Kode → pelat atas,Membentuk tegangan uji,Redistribusi muatan berbobot,"1,2 × 4/8 = 0,6 V",Atur luas unit,Parasit merusak bobot,Uji transisi MSB,30
+C29,Osilator cincin,Tunda → frekuensi,Membentuk clock,Tiga inversi dan waktu tunda,"1/(6 × 0,833 ns)",Atur kapasitas tahap,Beban menurunkan f,Hitung jarak tepi naik,23
+C30,PFD,Urutan tepi → UP/DN,Memberi arah koreksi,Latch menunggu tepi kedua,12 − 10 = 2 ns UP,Atur reset dan dead zone,Pulsa terlalu sempit,Balik urutan referensi,23
+C31,Pompa muatan,UP → ΔV,Menyimpan koreksi fase,Arus mengisi kapasitor,20 µA × 2 ns/100 pF,Atur ICP dan C,Ketakseimbangan menimbulkan spur,Integrasikan arus selama pulsa,23

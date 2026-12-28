@@ -1,0 +1,32 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: 2.10A Break compliance - consumer C load RLC=34k (fault)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(vbn) = 8.983839e-01
+v(vbp) = 2.404482e+00
+v(x) = 9.295607e-03
+v(ns) = 1.019489e-01
+v(oa) = 1.623834e+00
+v(ob) = 1.623834e+00
+v(oc) = 1.493876e-01
+iref = 2.003165e-05
+ia = 2.031716e-05
+ib = 4.063432e-05
+ic = 9.266507e-05
+ra = 1.014253e+00
+rb = 2.028506e+00
+rc = 4.625933e+00
+ist = 1.801229e-06
+@msu[id] = 2.414482e-12
+itot = 1.949053e-04
+ptot = 6.431876e-04
+@mc[vds] = 1.493876e-01
+@mc[vdsat] = 1.983839e-01
+Note: Simulation executed from .control section 

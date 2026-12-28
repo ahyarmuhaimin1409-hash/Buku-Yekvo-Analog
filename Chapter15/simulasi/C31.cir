@@ -1,0 +1,13 @@
+* C31
+.options reltol=1e-6 vntol=1e-9
+Icp 0 x pulse(0 20u 1n .001n .001n 2n 20n)
+Cf x 0 100p
+Rloss x 0 1g
+.control
+set wr_singlescale
+set numdgt=10
+tran .01n 10n
+wrdata C31.dat v(x)
+quit
+.endc
+.end

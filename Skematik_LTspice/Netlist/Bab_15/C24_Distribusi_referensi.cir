@@ -1,0 +1,11 @@
+* C24_Distribusi_referensi
+Vdd d 0 1.8
+Vref b 0 1.2
+Rout b o 100
+Cdec o 0 10n
+I1 o 0 pulse(0 1m 10n .01n .01n 20n 1u)
+.tran .1n 100n
+.options reltol=1e-6 vntol=1e-9
+.model n nmos(level=1 vto=.45 kp=200u lambda=.02)
+.model p pmos(level=1 vto=-.45 kp=100u lambda=.02)
+.end
